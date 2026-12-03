@@ -183,6 +183,11 @@ button.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .fld input:not([type=checkbox]):not([type=radio]),.fld select,.fld textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:15px}
 .fld textarea{min-height:90px;resize:vertical;line-height:1.4}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fixo{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.fixo h3{font-size:14px;margin:0 0 4px}
+.fixo p{font-size:12px;margin:0 0 12px}
+form:has(select[name=fixoVezes] option[value="1"]:checked) .p2{display:none}
+form:has(select[name=fixoVezes] option[value="1"]:checked) .v1{visibility:hidden}
 .picks{display:flex;flex-wrap:wrap;gap:6px}
 .picks label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;background:var(--surface)}
 .picks input{accent-color:var(--accent)}
@@ -203,6 +208,18 @@ button.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .linkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:6px;font-size:14px}
 .linkrow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ext{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:var(--accent);color:#fff;flex:none}
+.linkrow .tam{font-size:12px;color:var(--muted);flex:none}
+.upbar{margin:6px 0 8px;font-size:12px;color:var(--muted)}
+.upbar i{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}
+.upbar i b{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.cli-abas{margin:4px 0 12px}
+.ideia{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.ideia .txt{white-space:pre-wrap;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.ideia.usada .txt{color:var(--muted)}
+.ideia .acts{margin-top:8px}
+.nova-ideia textarea{width:100%;min-height:80px}
+.nova-ideia .row{gap:8px;margin-top:8px;flex-wrap:wrap}
 .full img{width:100%;border-radius:12px;display:block}
 
 /* Financeiro */
@@ -263,7 +280,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   filter:blur(24px);animation:hbFundo 26s ease-in-out infinite alternate}
 :root[data-esp="pessoal"] body::before{background:radial-gradient(42% 34% at 10% 6%,rgba(110,155,239,.46),transparent 70%),radial-gradient(36% 32% at 94% 24%,rgba(139,124,246,.34),transparent 70%),radial-gradient(44% 38% at 72% 94%,rgba(43,176,166,.26),transparent 70%),radial-gradient(34% 30% at 6% 74%,rgba(110,155,239,.22),transparent 70%)}
 @keyframes hbFundo{to{transform:translate(3%,-2%) rotate(4deg) scale(1.05)}}
-.card,.stat,.col,.chart,.empty,.box,.linkrow,.cal .d,.banner,.inp,.sel,.seg,.btn:not(.pri),.icon-btn,nav.tabs button:not(.on),.kc,.x,.thumb{
+.card,.stat,.col,.chart,.empty,.box,.linkrow,.ideia,.cal .d,.banner,.inp,.sel,.seg,.btn:not(.pri),.icon-btn,nav.tabs button:not(.on),.kc,.x,.thumb{
   background:var(--glass);border-color:var(--glass-brd);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(255,255,255,.03),var(--glass-sombra)}
 .inp,.sel,.seg,.btn:not(.pri),.icon-btn,.x,nav.tabs button:not(.on){box-shadow:inset 0 1px 0 var(--glass-hi)}
@@ -385,13 +402,13 @@ const nomeDe=(arr,id)=>(arr.find(x=>x.id===id)||{}).nome||'';
 const COLS=['clientes','demandas','lancamentos','anexos','membros'];
 // Dois espaços: "hoax" (compartilhado entre os sócios) e "pessoal" (freelas de cada um, só a própria conta vê).
 // D.clientes, D.demandas, D.lancamentos e D.anexos apontam para o espaço aberto no momento (ui.esp).
-const ESPACOS=['clientes','demandas','lancamentos','anexos','comentarios'];
-const E={hoax:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[]},pessoal:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[]}};
+const ESPACOS=['clientes','demandas','lancamentos','anexos','comentarios','ideias'];
+const E={hoax:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],ideias:[]},pessoal:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],ideias:[]}};
 const D={membros:[],listas:{...LISTAS},minhas:{}};
 for(const c of ESPACOS)Object.defineProperty(D,c,{get:()=>E[ui.esp][c],set:v=>{E[ui.esp][c]=v},enumerable:true});
 // D.minhas: quanto EU recebi em cada entrada (id do lançamento → valor). Fica numa área do banco que só a própria conta lê.
 const ui={esp:ls.get('hb-esp','hoax')==='pessoal'?'pessoal':'hoax',tab:'demandas',demView:'quadro',fechados:new Set(ls.get('hb-fechados',['entregues'])),busca:'',fCli:'',fResp:'',verEntregues:false,
-  calMes:mesDe(hoje()),finMes:mesDe(hoje()),finFiltro:'todos',cliBusca:'',sheet:null,eu:null,modo:'local',pronto:false};
+  calMes:mesDe(hoje()),finMes:mesDe(hoje()),finFiltro:'todos',cliBusca:'',sheet:null,eu:null,modo:'local',pronto:false,carregado:{}};
 const fb={ready:false,subs:[]};
 
 function carregarLocal(){
@@ -503,6 +520,67 @@ function resumoMes(m){
     if(l.status==='pendente'&&mesDe(l.vencimento)===m){if(l.tipo==='entrada')r.receber+=num(l.valor);else r.pagar+=num(l.valor)}
   }
   r.resultado=r.entradas-r.despesas;return r;
+}
+
+// ----- Valor fixo do cliente -----
+// O cliente guarda fixoValor (por mês) e fixoParcelas [{dia,valor}] (1 ou 2 partes).
+// O app cria um lançamento "A receber" para cada parte, no mês atual e no próximo, com id fixo
+// (fx-cliente-mes-parte). fixoAte guarda o último mês já criado, para não recriar o que alguém apagou.
+const temFixo=c=>!!(c&&num(c.fixoValor)>0&&(c.fixoParcelas||[]).length);
+const diaNoMes=(mes,dia)=>{const[y,m]=mes.split('-').map(Number);const ult=new Date(y,m,0).getDate();return `${mes}-${String(Math.min(Math.max(1,dia),ult)).padStart(2,'0')}`};
+const idFixo=(cid,mes,i)=>`fx-${cid}-${mes}-${i}`;
+const textoFixo=c=>{const p=c.fixoParcelas||[];if(p.length<2)return `${brl(c.fixoValor)} por mês, recebe dia ${p[0]?.dia}`;
+  const metade=Math.abs(num(p[0].valor)-num(p[1].valor))<0.01;
+  return `${brl(c.fixoValor)} por mês, ${metade?'metade':brl(p[0].valor)} dia ${p[0].dia} e ${metade?'metade':brl(p[1].valor)} dia ${p[1].dia}`};
+async function criarFixos(c,meses){
+  const p=c.fixoParcelas||[];let n=0;
+  for(const mes of meses)for(let i=0;i<p.length;i++){
+    const id=idFixo(c.id,mes,i);if(D.lancamentos.some(l=>l.id===id))continue;
+    const venc=diaNoMes(mes,p[i].dia);if(mes===mesDe(hoje())&&venc<hoje())continue;
+    await salvar('lancamentos',{id,tipo:'entrada',descricao:`Mensalidade de ${MESES[+mes.slice(5)-1]}${p.length>1?` (${i+1}ª parte)`:''}`,
+      valor:num(p[i].valor),categoria:'Mensalidade',vencimento:venc,status:'pendente',pagoEm:'',forma:'',cliente:c.id,nf:false,obs:'',fixoCli:c.id,fixoMes:mes,fixoParte:i});n++}
+  return n;
+}
+const mesesFixo=()=>{const a=mesDe(hoje());return [a,mesDe(addMeses(a+'-01',1))]};
+let fixosRodando=false;
+async function verFixos(){
+  if(fixosRodando||!ui.pronto||!ui.eu||(!pessoal()&&!isAdmin()))return;
+  if(ui.modo==='nuvem'&&!(ui.carregado[ui.esp+'/clientes']&&ui.carregado[ui.esp+'/lancamentos']))return;
+  const meses=mesesFixo(),ate=meses[1];
+  const pend=D.clientes.filter(c=>temFixo(c)&&(c.status||'ativo')==='ativo'&&(c.fixoAte||'')<ate);
+  if(!pend.length)return;
+  fixosRodando=true;
+  try{for(const c of pend){await criarFixos(c,meses.filter(m=>m>(c.fixoAte||'')));await salvar('clientes',{...c,fixoAte:ate})}}
+  finally{fixosRodando=false}
+}
+// Quando muda o valor ou os dias: refaz o que ainda está a receber daqui para frente.
+async function refazerFixos(c){
+  for(const l of D.lancamentos.filter(l=>l.fixoCli===c.id&&l.status==='pendente'&&l.vencimento>=hoje()))await apagar('lancamentos',l.id);
+  if(!temFixo(c))return;
+  await criarFixos(c,mesesFixo());
+  if((c.fixoAte||'')<mesesFixo()[1])await salvar('clientes',{...c,fixoAte:mesesFixo()[1]});
+}
+function lerFixo(fd){
+  const txt=k=>String(fd.get(k)||'').trim();
+  if(!txt('fixoValor'))return {fixoValor:null,fixoParcelas:[]};
+  const total=num(txt('fixoValor'));if(!(total>0)){toast('Confira o valor fixo.');throw new Error('fixo')}
+  const dia=k=>{const d=parseInt(txt(k),10);if(!(d>=1&&d<=31)){toast('Escolha um dia entre 1 e 31.');throw new Error('fixo')}return d};
+  if(txt('fixoVezes')!=='2')return {fixoValor:total,fixoParcelas:[{dia:dia('fixoDia1'),valor:total}]};
+  let v1=txt('fixoV1')?num(txt('fixoV1')):null,v2=txt('fixoV2')?num(txt('fixoV2')):null;
+  if(v1==null&&v2==null){v1=Math.round(total*50)/100;v2=Math.round((total-v1)*100)/100}
+  else if(v1==null)v1=Math.round((total-v2)*100)/100;
+  else if(v2==null)v2=Math.round((total-v1)*100)/100;
+  if(Math.abs(v1+v2-total)>0.009||v1<=0||v2<=0){toast(`As duas partes somam ${brl(v1+v2)}, mas o valor é ${brl(total)}.`);throw new Error('fixo')}
+  return {fixoValor:total,fixoParcelas:[{dia:dia('fixoDia1'),valor:v1},{dia:dia('fixoDia2'),valor:v2}]};
+}
+function camposFixo(c){
+  const p=c.fixoParcelas||[],duas=p.length>1,metade=duas&&Math.abs(num(p[0].valor)-num(p[1].valor))<0.01;
+  const v=x=>x!=null&&x!==''?String(x).replace('.',','):'';
+  const dias=(n,sel)=>`<select name="${n}">${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${sel===i+1?'selected':''}>Dia ${i+1}</option>`).join('')}</select>`;
+  return `<div class="fixo"><h3>Valor fixo do serviço</h3><p class="muted">O app cria o "a receber" de cada mês sozinho e avisa no dia de receber.</p>
+  <div class="two">${fld('Valor por mês (R$)',`<input name="fixoValor" inputmode="decimal" placeholder="Sem valor fixo" value="${v(c.fixoValor)}">`)}${fld('Como paga',`<select name="fixoVezes"><option value="1" ${duas?'':'selected'}>Tudo de uma vez</option><option value="2" ${duas?'selected':''}>Em duas partes</option></select>`)}</div>
+  <div class="two">${fld('<span class="p2">1ª parte: </span>dia de receber',dias('fixoDia1',p[0]?.dia||5))}<div class="v1">${fld('Valor da 1ª parte',`<input name="fixoV1" inputmode="decimal" placeholder="Metade" value="${duas&&!metade?v(p[0].valor):''}">`)}</div></div>
+  <div class="two p2">${fld('2ª parte: dia de receber',dias('fixoDia2',p[1]?.dia||20))}${fld('Valor da 2ª parte',`<input name="fixoV2" inputmode="decimal" placeholder="Metade" value="${duas&&!metade?v(p[1].valor):''}">`)}</div></div>`;
 }
 
 /* ================= Ícones ================= */
@@ -669,6 +747,8 @@ function telaFinanceiro(){
     <div class="stat wide"><div class="v money ${r.resultado<0?'neg':r.resultado>0?'pos':''}">${brl(r.resultado)}</div><div class="l">Resultado do mês (recebido menos despesas pagas)</div></div>
   </div>
   ${pessoal()?'':blocoMeu(m)}
+  ${(()=>{const h=D.lancamentos.filter(l=>l.tipo==='entrada'&&l.status==='pendente'&&l.vencimento===hoje());
+    return h.length?`<h2 class="sec" style="color:var(--accent)">Hoje é dia de receber <span class="n">${h.length}</span></h2><div class="list">${h.map(linhaLanc).join('')}</div>`:''})()}
   ${atrasados.length?`<h2 class="sec" style="color:var(--bad)">Vencidos e não pagos <span class="n">${atrasados.length}</span></h2><div class="list">${atrasados.sort((a,b)=>a.vencimento.localeCompare(b.vencimento)).map(linhaLanc).join('')}</div>`:''}
   <h2 class="sec">Últimos 6 meses</h2>
   <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entradas e despesas pagas por mês">${barras}</svg>
@@ -715,7 +795,7 @@ function telaMais(){
 /* ================= Render ================= */
 const TABS=[['inicio','Início'],['demandas','Demandas'],['clientes','Clientes'],['financeiro','Financeiro'],['mais','Mais']];
 let agendado=false;
-function agendar(){if(agendado)return;agendado=true;requestAnimationFrame(()=>{agendado=false;render();atualizarFolha()})}
+function agendar(){if(agendado)return;agendado=true;requestAnimationFrame(()=>{agendado=false;render();atualizarFolha();verFixos()})}
 function render(){
   const app=$('#app');
   atualizarIntro();
@@ -779,7 +859,7 @@ function atualizarFolha(){
 // ----- Demanda -----
 function htmlDemanda(d){
   const cli=cliente(d.cliente);const an=D.anexos.filter(a=>a.demanda===d.id);
-  const links=an.filter(a=>a.tipo==='link'),imgs=an.filter(a=>a.tipo==='imagem');
+  const links=an.filter(a=>a.tipo==='link'),imgs=an.filter(a=>a.tipo==='imagem'),arqs=an.filter(a=>a.tipo==='arquivo');
   const chk=d.checklist||[];const feitos=chk.filter(c=>c.ok).length;
   return `${cab(esc(d.titulo||'Sem título'))}
   <div class="bar"><select class="sel" data-ch="statusDem" data-id="${d.id}">${opts(STATUS,d.status)}</select>${chipPrazo(d)}${chipPrio(d.prioridade)}</div>
@@ -798,8 +878,11 @@ function htmlDemanda(d){
   ${d.feedback?`<h2 class="sec">Feedback do cliente</h2><div class="box">${esc(d.feedback)}</div>`:''}
   <h2 class="sec">Anexos e referências</h2>
   ${links.map(a=>`<div class="linkrow"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nome||a.url)}</a><button class="del x" style="width:28px;height:28px;font-size:14px" data-a="delAnexo" data-id="${a.id}" aria-label="Remover">×</button></div>`).join('')}
+  ${arqs.map(a=>`<div class="linkrow"><span class="ext">${esc(extensao(a.nome))}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nome)}</a><span class="tam">${tamanho(a.tamanho)}</span><button class="del x" style="width:28px;height:28px;font-size:14px" data-a="delAnexo" data-id="${a.id}" aria-label="Remover">×</button></div>`).join('')}
   ${imgs.length?`<div class="thumbs">${imgs.map(a=>`<button class="thumb" data-a="verImagem" data-id="${a.id}"><img src="${a.thumb}" alt="${esc(a.nome||'')}"></button>`).join('')}</div>`:''}
-  <div class="acts"><button class="btn sm" data-a="addLink" data-id="${d.id}">+ Link</button><label class="btn sm">+ Imagem<input type="file" accept="image/*" multiple hidden data-file="img" data-id="${d.id}"></label></div>
+  ${ui.upload&&ui.upload.dem===d.id?`<div class="upbar">Enviando ${esc(ui.upload.nome)} <b id="uppct">${ui.upload.pct}%</b><i><b id="upbar" style="width:${ui.upload.pct}%"></b></i></div>`:''}
+  <div class="acts"><button class="btn sm" data-a="addLink" data-id="${d.id}">+ Link</button><label class="btn sm">+ Imagem<input type="file" accept="image/*" multiple hidden data-file="img" data-id="${d.id}"></label>${driveOk()?`<label class="btn sm">+ Arquivo<input type="file" multiple hidden data-file="arq" data-id="${d.id}"></label>`:`<button class="btn sm" data-a="conectarDrive" data-id="${d.id}">+ Arquivo</button>`}</div>
+  <p class="muted" style="font-size:12px;margin:2px 0 0">Arquivos (PSD, AI, PDF, vídeo) vão para o Google Drive de quem envia${pessoal()?'':' e ficam compartilhados com o outro sócio'}.</p>
   ${htmlComentarios(d)}
   <div class="acts"><button class="btn pri" data-a="editDemanda" data-id="${d.id}">Editar</button><button class="btn" data-a="duplicar" data-id="${d.id}">Duplicar</button><span class="sp"></span><button class="btn danger ghost" data-a="delDemanda" data-id="${d.id}">Excluir</button></div>`;
 }
@@ -813,7 +896,7 @@ function htmlComentarios(d){
 function formDemanda(d,pre={}){
   d=d||{status:'afazer',prioridade:'media',resp:[],checklist:[],...pre};
   const cli=nomeCliente(d.cliente);
-  return `${cab(d.id?'Editar demanda':'Nova demanda')}<form data-form="demanda" data-id="${d.id||''}">
+  return `${cab(d.id?'Editar demanda':'Nova demanda')}<form data-form="demanda" data-id="${d.id||''}">${d.ideia&&!d.id?`<input type="hidden" name="ideia" value="${esc(d.ideia)}">`:''}
   ${fld('Demanda',`<input name="titulo" required value="${esc(d.titulo||'')}" placeholder="Ex.: 4 posts de lançamento">`)}
   ${fld('Cliente',`<input name="cliente" list="dl-cli" value="${esc(cli)}" placeholder="Escolha ou digite um nome novo"><datalist id="dl-cli">${D.clientes.map(c=>`<option value="${esc(c.nome)}">`).join('')}</datalist>`)}
   <div class="two">${fld('Prazo',`<input type="date" name="prazo" value="${esc(d.prazo||'')}">`)}${fld('Prioridade',`<select name="prioridade">${opts(PRIO,d.prioridade)}</select>`)}</div>
@@ -837,7 +920,11 @@ async function enviarDemanda(f,id){
     briefing:fd.get('briefing').trim(),feedback:fd.get('feedback').trim(),repete:fd.get('repete')||''};
   if(!antigo)d.checklist=String(fd.get('checklist')||'').split('\n').map(t=>t.trim()).filter(Boolean).map(t=>({t,ok:false}));
   marcarEntrega(d,antigo);
-  const s=await salvar('demandas',d);await criarProxima(s);abrirFolha(htmlDemanda(demanda(s.id)||s),{tipo:'demanda',id:s.id});
+  delete d.ideia;
+  const s=await salvar('demandas',d);await criarProxima(s);
+  const ideia=!antigo&&fd.get('ideia')?D.ideias.find(i=>i.id===fd.get('ideia')):null;
+  if(ideia){await salvar('ideias',{...ideia,usada:true,demanda:s.id});if(ideia.link)await salvar('anexos',{demanda:s.id,tipo:'link',url:ideia.link,nome:'Referência da ideia'})}
+  abrirFolha(htmlDemanda(demanda(s.id)||s),{tipo:'demanda',id:s.id});
 }
 function marcarEntrega(d,antigo){if(d.status==='entregue'&&(!antigo||antigo.status!=='entregue'))d.entregueEm=hoje();if(d.status!=='entregue')delete d.entregueEm}
 async function mudarStatus(id,st){const d=demanda(id);if(!d||d.status===st)return;const n={...d,status:st};marcarEntrega(n,d);const s=await salvar('demandas',n);toast(`${d.titulo}: ${nomeDe(STATUS,st)}`);await criarProxima(s)}
@@ -859,9 +946,13 @@ function htmlCliente(c){
   let fin='';
   if(isAdmin()||pessoal()){const t=totaisCliente(c.id);const ls_=D.lancamentos.filter(l=>l.cliente===c.id).sort((a,b)=>(dataLanc(b)||'').localeCompare(dataLanc(a)||''));
     fin=`<h2 class="sec">Financeiro</h2><div class="grid stats" style="grid-template-columns:1fr 1fr"><div class="stat"><div class="v money pos">${brl(t.recebido)}</div><div class="l">Já recebido</div></div><div class="stat"><div class="v money">${brl(t.receber)}</div><div class="l">A receber</div></div></div>
+    ${temFixo(c)?`<div class="box" style="margin-top:8px;white-space:normal">Valor fixo: ${esc(textoFixo(c))}</div>`:''}
     <div class="list" style="margin-top:8px">${ls_.slice(0,12).map(linhaLanc).join('')}</div><div class="acts"><button class="btn sm" data-a="novoLanc" data-cli="${c.id}">+ Lançamento</button></div>`}
   const contato=[c.contato,c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'',c.telefone?`<a href="https://wa.me/${esc(String(c.telefone).replace(/\D/g,'').replace(/^(?!55)/,'55'))}" target="_blank" rel="noopener">${esc(c.telefone)}</a>`:'',c.instagram?`<a href="https://instagram.com/${esc(String(c.instagram).replace(/^@/,''))}" target="_blank" rel="noopener">@${esc(String(c.instagram).replace(/^@/,''))}</a>`:''].filter(Boolean);
-  return `${cab(pontoCor(corCliente(c.id))+' '+esc(c.nome))}
+  const nIdeias=D.ideias.filter(i=>i.cliente===c.id&&!i.usada).length;
+  const abas=`<div class="seg cli-abas">${[['geral','Geral'],['ideias','Ideias'+(nIdeias?` (${nIdeias})`:'')]].map(([k,n])=>`<button class="${(ui.cliAba||'geral')===k?'on':''}" data-a="cliAba" data-v="${k}" data-id="${c.id}">${n}</button>`).join('')}</div>`;
+  if(ui.cliAba==='ideias')return `${cab(pontoCor(corCliente(c.id))+' '+esc(c.nome))}${abas}${htmlIdeias(c)}`;
+  return `${cab(pontoCor(corCliente(c.id))+' '+esc(c.nome))}${abas}
   <div class="bar">${chip(nomeDe(CLI_ST,c.status||'ativo'),'dot c-'+(c.status||'ativo'))}${(c.servicos||[]).map(s=>chip(s)).join('')}</div>
   ${contato.length?`<div class="box" style="white-space:normal;display:grid;gap:4px">${contato.map(x=>`<div>${x.startsWith('<')?x:esc(x)}</div>`).join('')}</div>`:''}
   ${c.obs?`<h2 class="sec">Observações</h2><div class="box">${esc(c.obs)}</div>`:''}
@@ -871,6 +962,21 @@ function htmlCliente(c){
   ${fin}
   <div class="acts"><button class="btn pri" data-a="editCliente" data-id="${c.id}">Editar</button><button class="btn" data-a="resumo" data-id="${c.id}">Resumo do mês</button><span class="sp"></span><button class="btn danger ghost" data-a="delCliente" data-id="${c.id}">Excluir</button></div>`;
 }
+// ----- Ideias do cliente -----
+function htmlIdeias(c){
+  const todas=D.ideias.filter(i=>i.cliente===c.id).sort((a,b)=>(b.criado||0)-(a.criado||0));
+  const novas=todas.filter(i=>!i.usada),usadas=todas.filter(i=>i.usada);
+  const card=i=>`<div class="ideia ${i.usada?'usada':''}"><div class="txt">${esc(i.texto)}</div>
+    <div class="sub">${i.formato?chip(i.formato):''}${pessoal()?'':`${avatar(i.por,'sm')}<span>${esc(primeiroNome(membro(i.por))||'')}</span>`}<span>${quando(i.criado)}</span>${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener">referência</a>`:''}${i.demanda&&demanda(i.demanda)?`<a href="#" data-a="verDemanda" data-id="${i.demanda}">ver demanda</a>`:''}</div>
+    <div class="acts">${i.usada?`<button class="btn sm ghost" data-a="ideiaUsada" data-id="${i.id}">Voltar para ideias</button>`:`<button class="btn sm" data-a="ideiaDemanda" data-id="${i.id}">Virar demanda</button><button class="btn sm ghost" data-a="ideiaUsada" data-id="${i.id}">Já usei</button>`}<button class="btn sm ghost" data-a="editIdeia" data-id="${i.id}">Editar</button><span class="sp"></span><button class="del x" style="width:28px;height:28px;font-size:14px" data-a="delIdeia" data-id="${i.id}" aria-label="Apagar ideia">×</button></div></div>`;
+  return `<form class="nova-ideia" data-form="ideia" data-cli="${c.id}" data-id="${esc(ui.editIdeia||'')}">${(()=>{const e=ui.editIdeia?D.ideias.find(i=>i.id===ui.editIdeia):null;
+    return `<textarea class="inp" name="texto" required placeholder="Ideia de post, tema, legenda, referência...">${esc(e?.texto||'')}</textarea>
+    <div class="row"><select class="sel" name="formato">${opts((D.listas.tipos||[]).map(t=>({id:t,nome:t})),e?.formato||'','Formato')}</select><input class="inp grow" name="link" inputmode="url" placeholder="Link de referência (opcional)" value="${esc(e?.link||'')}"><button class="btn sm pri">${e?'Salvar':'Guardar ideia'}</button>${e?'<button type="button" class="btn sm ghost" data-a="cancelaIdeia">Cancelar</button>':''}</div>`})()}</form>
+  <h2 class="sec">Ideias <span class="n">${novas.length}</span></h2>
+  ${novas.length?novas.map(card).join(''):vazio(pessoal()?'Nenhuma ideia ainda. Escreva a primeira aqui em cima.':'Nenhuma ideia ainda. O que vocês escreverem aqui os dois veem.')}
+  ${usadas.length?`<h2 class="sec"><button class="grupo-tit" data-a="verUsadas" style="all:unset;cursor:pointer">Já usadas <span class="n">${usadas.length}</span> ${ui.verUsadas?'▴':'▾'}</button></h2>${ui.verUsadas?usadas.map(card).join(''):''}`:''}`;
+}
+
 function formCliente(c){
   c=c||{status:'ativo',servicos:[]};
   return `${cab(c.id?'Editar cliente':'Novo cliente')}<form data-form="cliente" data-id="${c.id||''}">
@@ -882,6 +988,7 @@ function formCliente(c){
     return lista.map(([x,n])=>`<label title="${n}"><input type="radio" name="cor" value="${x}" ${x===atual?'checked':''} aria-label="${n}"><span style="--c:${x}"></span></label>`).join('')})()}</div></div>
   ${fld('Serviços',`<div class="picks">${[...new Set([...(D.listas.servicos||[]),...(c.servicos||[])])].map(s=>`<label><input type="checkbox" name="servicos" value="${esc(s)}" ${(c.servicos||[]).includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>`)}
   ${fld('Observações',`<textarea name="obs">${esc(c.obs||'')}</textarea>`)}
+  ${isAdmin()||pessoal()?camposFixo(c):''}
   <div class="acts"><button class="btn pri">Salvar</button><button type="button" class="btn ghost" data-a="${c.id?'verCliente':'fechar'}" data-id="${c.id||''}">Cancelar</button></div></form>`;
 }
 
@@ -970,7 +1077,7 @@ function textoResumo(c){
 // ----- Notificações -----
 // O app guarda em membros/{email}.push os endereços deste aparelho, o fuso e as preferências.
 // Quem envia é a tarefa do GitHub (pasta notificacoes/), a cada 30 minutos.
-const PUSH_PREFS=[['prazos','Resumo da manhã: demandas que vencem hoje, amanhã ou estão atrasadas'],['financeiro','Pagamentos que vencem hoje ou estão vencidos'],['equipe','Comentários e demandas novas que o outro sócio colocou para você']];
+const PUSH_PREFS=[['prazos','Resumo da manhã: demandas que vencem hoje, amanhã ou estão atrasadas'],['financeiro','Dia de receber de cada cliente, contas que vencem hoje e o que está vencido'],['equipe','Comentários e demandas novas que o outro sócio colocou para você']];
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function pushEstado(){
@@ -1041,6 +1148,63 @@ async function backupDrive(){
     if(!up.ok)throw new Error((await up.json().catch(()=>({}))).error?.message||up.status);
     ls.set('hb-backup',Date.now());render();toast('Cópia salva no seu Google Drive.');
   }catch(e){toast(/has not been used|disabled/i.test(String(e.message))?'Falta ativar a API do Google Drive no projeto (passo no README).':'Não foi possível salvar no Drive: '+e.message)}
+}
+
+// ----- Arquivos no Google Drive -----
+// Firebase grátis não guarda arquivos grandes, então PSD, AI, PDF e vídeos vão para o Drive de quem envia,
+// na pasta "HOAX BOARD - arquivos" (uma subpasta por cliente), e a demanda guarda o link.
+const drive={tok:'',exp:0};
+try{const t=JSON.parse(sessionStorage.getItem('hb-drive')||'null');if(t&&t.exp>Date.now())Object.assign(drive,t)}catch(e){}
+const driveOk=()=>ui.modo==='nuvem'&&!!drive.tok&&drive.exp>Date.now()+120e3;
+const extensao=n=>(String(n||'').match(/\.([a-z0-9]{1,5})$/i)||[,'arq'])[1].toUpperCase();
+const tamanho=b=>!b?'':b<1e6?Math.max(1,Math.round(b/1e3))+' KB':b<1e9?(b/1e6).toFixed(1).replace('.',',')+' MB':(b/1e9).toFixed(2).replace('.',',')+' GB';
+async function conectarDrive(){
+  if(ui.modo!=='nuvem'){toast('Os arquivos vão para o Google Drive: funciona no app publicado, não no modo teste.');return ''}
+  const prov=new firebase.auth.GoogleAuthProvider();prov.addScope('https://www.googleapis.com/auth/drive.file');prov.setCustomParameters({login_hint:ui.eu.email});
+  try{const r=await fb.auth.currentUser.reauthenticateWithPopup(prov);drive.tok=r.credential&&r.credential.accessToken||''}
+  catch(e){toast(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'?'O navegador bloqueou a janela do Google. Libere pop-ups ou abra pelo Safari/Chrome.':'Não foi possível conectar ao Google Drive ('+e.code+').');return ''}
+  if(!drive.tok){toast('O Google não liberou o acesso ao Drive.');return ''}
+  drive.exp=Date.now()+55*60e3;try{sessionStorage.setItem('hb-drive',JSON.stringify(drive))}catch(e){}
+  return drive.tok;
+}
+const erroDrive=async r=>{const j=await r.json().catch(()=>({}));const m=j.error?.message||String(r.status);
+  if(r.status===401){drive.tok='';drive.exp=0;sessionStorage.removeItem('hb-drive')}
+  return new Error(/has not been used|disabled/i.test(m)?'falta ativar a API do Google Drive no projeto':m)};
+async function pastaDrive(nome,pai){
+  const H={Authorization:'Bearer '+drive.tok},chave=(pai||'raiz')+'/'+nome,cache=ls.get('hb-pastas',{});
+  if(cache[chave]){const r=await fetch(`https://www.googleapis.com/drive/v3/files/${cache[chave]}?fields=id,trashed`,{headers:H});if(r.ok&&!(await r.json()).trashed)return cache[chave]}
+  const q=encodeURIComponent(`name='${nome.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}' and mimeType='application/vnd.google-apps.folder' and trashed=false${pai?` and '${pai}' in parents`:''}`);
+  const b=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`,{headers:H});if(!b.ok)throw await erroDrive(b);
+  let id=(await b.json()).files?.[0]?.id;
+  if(!id){const c=await fetch('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({name:nome,mimeType:'application/vnd.google-apps.folder',...(pai?{parents:[pai]}:{})})});
+    if(!c.ok)throw await erroDrive(c);id=(await c.json()).id}
+  cache[chave]=id;ls.set('hb-pastas',cache);return id;
+}
+function progresso(pct){if(!ui.upload||ui.upload.pct===pct)return;ui.upload.pct=pct;const b=$('#upbar'),t=$('#uppct');if(b)b.style.width=pct+'%';if(t)t.textContent=pct+'%'}
+async function subirArquivo(file,demId){
+  const H={Authorization:'Bearer '+drive.tok};const cli=cliente(demanda(demId)?.cliente);
+  const raiz=await pastaDrive(pessoal()?'HOAX BOARD - meus arquivos':'HOAX BOARD - arquivos');
+  const pasta=cli?await pastaDrive(cli.nome,raiz):raiz;
+  const ini=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,webViewLink,size',{method:'POST',
+    headers:{...H,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':file.type||'application/octet-stream','X-Upload-Content-Length':String(file.size)},
+    body:JSON.stringify({name:file.name,parents:[pasta]})});
+  if(!ini.ok)throw await erroDrive(ini);
+  const destino=ini.headers.get('Location');if(!destino)throw new Error('o Drive não devolveu o endereço de envio');
+  const res=await new Promise((ok,err)=>{const x=new XMLHttpRequest();x.open('PUT',destino);
+    x.upload.onprogress=e=>{if(e.lengthComputable)progresso(Math.floor(e.loaded/e.total*100))};
+    x.onload=()=>x.status<300?ok(JSON.parse(x.responseText||'{}')):err(new Error('o Drive recusou ('+x.status+')'));
+    x.onerror=()=>err(new Error('a internet caiu no meio do envio'));x.send(file)});
+  // Compartilha com quem mais está na equipe (sem mandar e-mail), para o outro sócio abrir também.
+  if(!pessoal())for(const m of D.membros){const e=m.email||m.id;if(!e||e===ui.eu.email)continue;
+    await fetch(`https://www.googleapis.com/drive/v3/files/${res.id}/permissions?sendNotificationEmail=false`,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({role:'writer',type:'user',emailAddress:e})}).catch(()=>{})}
+  await salvar('anexos',{demanda:demId,tipo:'arquivo',nome:res.name||file.name,url:res.webViewLink||`https://drive.google.com/file/d/${res.id}/view`,driveId:res.id,tamanho:Number(res.size)||file.size});
+}
+async function subirArquivos(files,demId){
+  if(!driveOk()&&!(await conectarDrive()))return;
+  let ok=0;
+  for(const f of files){ui.upload={dem:demId,nome:f.name,pct:0};atualizarFolha();
+    try{await subirArquivo(f,demId);ok++}catch(e){toast(`Não foi possível enviar ${f.name}: ${e.message}.`)}}
+  ui.upload=null;atualizarFolha();if(ok)toast(ok===1?'Arquivo enviado para o Drive.':ok+' arquivos enviados para o Drive.');
 }
 
 // ----- Perfil -----
@@ -1159,13 +1323,22 @@ const A={
   addLink:async x=>{const url=prompt('Cole o link (Drive, Figma, WeTransfer, referência...)');if(!url)return;
     const u=/^https?:\/\//i.test(url.trim())?url.trim():'https://'+url.trim();const nome=prompt('Nome do link (opcional)',(()=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}})())||'';
     await salvar('anexos',{demanda:x.id,tipo:'link',url:u,nome})},
-  delAnexo:async x=>{const a=D.anexos.find(a=>a.id===x.id);if(!a||!confirm('Remover este anexo?'))return;if(a.tipo==='imagem')await apagarArquivo(a.id);await apagar('anexos',a.id);
+  delAnexo:async x=>{const a=D.anexos.find(a=>a.id===x.id);if(!a||!confirm(a.tipo==='arquivo'?'Tirar este arquivo da demanda? Ele continua guardado no Google Drive.':'Remover este anexo?'))return;if(a.tipo==='imagem')await apagarArquivo(a.id);await apagar('anexos',a.id);
     if(ui.sheet?.tipo==='imagem'){const d=demanda(a.demanda);if(d)abrirFolha(htmlDemanda(d),{tipo:'demanda',id:d.id});else fecharFolha()}},
   verImagem:async x=>{const a=D.anexos.find(a=>a.id===x.id);if(!a)return;
     abrirFolha(`${cab(esc(a.nome||'Imagem'))}<div class="full"><img src="${a.thumb}" alt="" id="imgFull"></div><div class="acts"><button class="btn" data-a="verDemanda" data-id="${a.demanda}">Voltar</button><span class="sp"></span><button class="btn danger ghost" data-a="delAnexo" data-id="${a.id}">Remover</button></div>`,{tipo:'imagem',id:a.id});
     try{const full=await lerArquivo(a.id);const el=$('#imgFull');if(full&&el)el.src=full}catch(e){}},
   novoCliente:()=>abrirFolha(formCliente(null)),
-  verCliente:(x,el,e)=>{e.preventDefault();const c=cliente(x.id);if(c)abrirFolha(htmlCliente(c),{tipo:'cliente',id:c.id})},
+  verCliente:(x,el,e)=>{e.preventDefault();const c=cliente(x.id);if(!c)return;if(ui.sheet?.tipo!=='cliente'||ui.sheet.id!==c.id){ui.cliAba='geral';ui.editIdeia=''}abrirFolha(htmlCliente(c),{tipo:'cliente',id:c.id})},
+  cliAba:x=>{ui.cliAba=x.v;ui.editIdeia='';atualizarFolha();$('#sheet .sheet').scrollTop=0},
+  verUsadas:()=>{ui.verUsadas=!ui.verUsadas;atualizarFolha()},
+  editIdeia:x=>{ui.editIdeia=x.id;atualizarFolha();$('#sheet .sheet').scrollTop=0;$('#sheet textarea[name=texto]')?.focus()},
+  cancelaIdeia:()=>{ui.editIdeia='';atualizarFolha()},
+  ideiaUsada:async x=>{const i=D.ideias.find(i=>i.id===x.id);if(i)await salvar('ideias',{...i,usada:!i.usada})},
+  delIdeia:async x=>{if(confirm('Apagar esta ideia?'))await apagar('ideias',x.id)},
+  ideiaDemanda:x=>{const i=D.ideias.find(i=>i.id===x.id);if(!i)return;const t=i.texto.split('\n')[0].trim();
+    abrirFolha(formDemanda(null,{cliente:i.cliente,titulo:t.length>80?t.slice(0,77)+'...':t,briefing:i.texto,tipo:i.formato||'',ideia:i.id,resp:ui.eu&&D.membros.length>1?[]:[ui.eu?.email].filter(Boolean)}))},
+  conectarDrive:async x=>{if(await conectarDrive()){atualizarFolha();toast('Drive conectado. Toque em + Arquivo para escolher.')}},
   editCliente:x=>abrirFolha(formCliente(cliente(x.id))),
   delCliente:async x=>{const c=cliente(x.id);const n=D.demandas.filter(d=>d.cliente===x.id).length;
     if(!confirm(`Excluir ${c.nome}?${n?` As ${n} demandas dele continuam salvas, mas ficam sem cliente.`:''}`))return;await apagar('clientes',x.id);fecharFolha()},
@@ -1226,6 +1399,7 @@ document.addEventListener('change',async e=>{
   if(t.dataset.ch==='resValores'){ui.resValores=t.checked;$('#sheet .sheet').innerHTML=htmlResumo(cliente(t.dataset.id));return}
   if(t.dataset.ch==='statusDem'){await mudarStatus(t.dataset.id,t.value);return}
   if(t.dataset.ch==='chk'){const d=demanda(t.dataset.id);const c=(d.checklist||[]).map((x,i)=>i===+t.dataset.i?{...x,ok:t.checked}:x);await salvar('demandas',{...d,checklist:c});return}
+  if(t.dataset.file==='arq'){const fs=[...t.files];t.value='';if(fs.length)await subirArquivos(fs,t.dataset.id);return}
   if(t.dataset.file==='img'){const fs=[...t.files];t.value='';toast('Guardando '+fs.length+(fs.length>1?' imagens...':' imagem...'));await addImagens(fs,t.dataset.id);return}
   if(t.dataset.file==='foto'){const f=t.files[0];t.value='';if(!f)return;try{await salvarPerfil({foto:await fotoQuadrada(f,320)});toast('Foto atualizada.')}catch(err){toast('Não foi possível usar essa imagem.')}return}
   if(t.dataset.file==='csv'){const fs=[...t.files];t.value='';toast('Importando...');await importarCSVs(fs);return}
@@ -1236,16 +1410,22 @@ document.addEventListener('submit',async e=>{
   try{
     if(k==='demanda')await enviarDemanda(f,f.dataset.id);
     else if(k==='cliente'){const fd=new FormData(f);const antigo=f.dataset.id?cliente(f.dataset.id):null;
-      const c=await salvar('clientes',{...(antigo||{}),nome:fd.get('nome').trim(),status:fd.get('status'),contato:fd.get('contato').trim(),telefone:fd.get('telefone').trim(),instagram:fd.get('instagram').trim(),email:fd.get('email').trim(),servicos:fd.getAll('servicos'),cor:fd.get('cor')||'',obs:fd.get('obs').trim()});
+      const c=await salvar('clientes',{...(antigo||{}),nome:fd.get('nome').trim(),status:fd.get('status'),contato:fd.get('contato').trim(),telefone:fd.get('telefone').trim(),instagram:fd.get('instagram').trim(),email:fd.get('email').trim(),servicos:fd.getAll('servicos'),cor:fd.get('cor')||'',obs:fd.get('obs').trim(),...(fd.has('fixoValor')?lerFixo(fd):{})});
+      if(fd.has('fixoValor')&&JSON.stringify([antigo?.fixoValor??null,antigo?.fixoParcelas||[]])!==JSON.stringify([c.fixoValor??null,c.fixoParcelas||[]]))await refazerFixos(c);
       abrirFolha(htmlCliente(c),{tipo:'cliente',id:c.id})}
     else if(k==='lanc')await enviarLanc(f,f.dataset.id);
+    else if(k==='ideia'){const fd=new FormData(f);const texto=String(fd.get('texto')||'').trim();if(texto){
+      let link=String(fd.get('link')||'').trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
+      const antiga=f.dataset.id?D.ideias.find(i=>i.id===f.dataset.id):null;
+      await salvar('ideias',{...(antiga||{cliente:f.dataset.cli,usada:false}),texto,formato:fd.get('formato')||'',link});
+      ui.editIdeia='';atualizarFolha();toast(antiga?'Ideia atualizada.':'Ideia guardada.')}}
     else if(k==='coment'){const t=String(new FormData(f).get('t')).trim();if(t){await salvar('comentarios',{demanda:f.dataset.id,texto:t});const ta=$('#sheet textarea[name=t]');if(ta)ta.value=''}}
     else if(k==='addChk'){const t=new FormData(f).get('t').trim();if(t){const d=demanda(f.dataset.id);await salvar('demandas',{...d,checklist:[...(d.checklist||[]),{t,ok:false}]})}}
     else if(k==='membro'){const fd=new FormData(f);const email=String(fd.get('email')).trim().toLowerCase();const antigo=membro(email);
       await salvar('membros',{...(antigo||{}),id:email,email,nome:fd.get('nome').trim()||email.split('@')[0],papel:fd.get('papel')});fecharFolha();toast('Pronto. '+email+' já pode entrar.')}
     else if(k==='perfil'){const nome=String(new FormData(f).get('nome')).trim();if(nome){await salvarPerfil({nome});toast('Nome salvo.')}}
     else if(k==='lista'){const itens=String(new FormData(f).get('itens')).split('\n').map(s=>s.trim()).filter(Boolean);await salvarListas({...D.listas,[f.dataset.k]:itens});fecharFolha()}
-  }catch(err){if(err.message!=='partes')toast('Algo deu errado: '+err.message)}finally{if(btn)btn.disabled=false}
+  }catch(err){if(!['partes','fixo'].includes(err.message))toast('Algo deu errado: '+err.message)}finally{if(btn)btn.disabled=false}
 });
 // Arrastar cartões no quadro (computador)
 document.addEventListener('dragstart',e=>{const c=e.target.closest('[data-drag]');if(c){e.dataTransfer.setData('text/plain',c.dataset.drag);e.dataTransfer.effectAllowed='move'}});
@@ -1312,12 +1492,12 @@ async function conectarFirebase(){
   });
 }
 function ouvir(){
-  const cols=['clientes','demandas','anexos','comentarios','membros'];if(isAdmin())cols.push('lancamentos');
-  for(const c of cols)fb.subs.push(fb.fs.collection(c).onSnapshot(s=>{const v=s.docs.map(d=>({...d.data(),id:d.id}));if(c==='membros')D.membros=v;else E.hoax[c]=v;
+  const cols=['clientes','demandas','anexos','comentarios','ideias','membros'];if(isAdmin())cols.push('lancamentos');
+  for(const c of cols)fb.subs.push(fb.fs.collection(c).onSnapshot(s=>{const v=s.docs.map(d=>({...d.data(),id:d.id}));ui.carregado['hoax/'+c]=true;if(c==='membros')D.membros=v;else E.hoax[c]=v;
     if(c==='membros'){const eu=D.membros.find(x=>x.id===ui.eu?.email);if(!eu&&ui.eu&&String(window.HOAX_DONO||'').toLowerCase()!==ui.eu.email){ui.semAcesso=ui.eu.email;pararDeOuvir()}else if(eu)ui.eu={...ui.eu,nome:eu.nome,papel:String(window.HOAX_DONO||'').toLowerCase()===ui.eu.email?'admin':eu.papel}}
     agendar()},e=>console.warn(c,e.code)));
   const meu=fb.fs.collection('pessoal').doc(ui.eu.email);
-  for(const c of ESPACOS)fb.subs.push(meu.collection(c).onSnapshot(s=>{E.pessoal[c]=s.docs.map(d=>({...d.data(),id:d.id}));agendar()},e=>console.warn('pessoal/'+c,e.code)));
+  for(const c of ESPACOS)fb.subs.push(meu.collection(c).onSnapshot(s=>{ui.carregado['pessoal/'+c]=true;E.pessoal[c]=s.docs.map(d=>({...d.data(),id:d.id}));agendar()},e=>console.warn('pessoal/'+c,e.code)));
   fb.subs.push(fb.fs.collection('pessoal').doc(ui.eu.email).collection('partes').onSnapshot(s=>{D.minhas={};s.docs.forEach(d=>D.minhas[d.id]=d.data().valor);agendar()},e=>console.warn('pessoal',e.code)));
   fb.subs.push(fb.fs.collection('config').doc('listas').onSnapshot(s=>{if(s.exists)D.listas={...LISTAS,...s.data()};agendar()},()=>{}));
 }

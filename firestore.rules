@@ -33,8 +33,24 @@ service cloud.firestore {
     match /anexos/{id}    { allow read, write: if membro(); }
     match /arquivos/{id}  { allow read, write: if membro(); }
     match /comentarios/{id} { allow read, write: if membro(); }
+    match /ideias/{id} { allow read, write: if membro(); }
 
     match /lancamentos/{id} { allow read, write: if admin(); }
+
+    // Contatos que chegam pelo formulário do site (hoaxportfolio/contato). Qualquer visitante
+    // pode CRIAR um, só com estes campos e tamanhos; só a equipe lê, edita e apaga.
+    match /leads/{id} {
+      allow read, update, delete: if membro();
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'marca', 'contato', 'prazo', 'mensagem', 'servicos', 'origem', 'status', 'criado'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() >= 2 && request.resource.data.nome.size() <= 120
+        && request.resource.data.contato is string && request.resource.data.contato.size() >= 5 && request.resource.data.contato.size() <= 160
+        && request.resource.data.mensagem is string && request.resource.data.mensagem.size() <= 3000
+        && request.resource.data.marca is string && request.resource.data.marca.size() <= 120
+        && request.resource.data.prazo is string && request.resource.data.prazo.size() <= 60
+        && request.resource.data.servicos is list && request.resource.data.servicos.size() <= 8
+        && request.resource.data.origem == 'site' && request.resource.data.status == 'novo'
+        && request.resource.data.criado is timestamp;
+    }
 
     // Espaço pessoal de cada sócio (freelas: clientes, demandas, financeiro, anexos)
     // e a parte que cada um recebeu nas entradas da Hoax. Só a própria conta lê e escreve.
