@@ -36,6 +36,30 @@ if (!comPush.length) { console.log('Ninguém com notificações ativadas.'); pro
 const demandas = await docs(db.collection('demandas'));
 const comentarios = await docs(db.collection('comentarios'));
 const lancamentos = await docs(db.collection('lancamentos'));
+const clientes = await docs(db.collection('clientes'));
+
+// Dia do mês em que cai uma parte do valor fixo (dia 31 vira o último dia em meses curtos).
+const diaNoMes = (mes, dia) => { const [y, m] = mes.split('-').map(Number); const ult = new Date(Date.UTC(y, m, 0)).getUTCDate(); return `${mes}-${String(Math.min(Math.max(1, dia), ult)).padStart(2, '0')}`; };
+// O que vence hoje para receber: lançamentos "a receber" de hoje, mais as partes do valor fixo
+// que o app ainda não criou (ninguém abriu o app desde a virada do mês).
+function receberHoje(lancs, clis, dia) {
+  const nomeCli = id => clis.find(c => c.id === id)?.nome || '';
+  const itens = lancs.filter(l => l.tipo === 'entrada' && l.status === 'pendente' && l.vencimento === dia)
+    .map(l => ({ nome: nomeCli(l.cliente) || l.descricao || 'um cliente', valor: Number(l.valor) || 0, parte: l.fixoCli && l.fixoParte != null && clis.find(c => c.id === l.fixoCli)?.fixoParcelas?.length > 1 ? l.fixoParte + 1 : 0 }));
+  const mes = dia.slice(0, 7);
+  for (const c of clis) {
+    const p = c.fixoParcelas || [];
+    if (!(Number(c.fixoValor) > 0) || (c.status || 'ativo') !== 'ativo' || (c.fixoAte || '') >= mes) continue;
+    p.forEach((x, i) => { if (diaNoMes(mes, x.dia) === dia && !lancs.some(l => l.id === `fx-${c.id}-${mes}-${i}`)) itens.push({ nome: c.nome, valor: Number(x.valor) || 0, parte: p.length > 1 ? i + 1 : 0 }); });
+  }
+  return itens;
+}
+const textoReceber = itens => {
+  const um = x => `${x.nome}${x.parte ? ` (${x.parte}ª parte)` : ''}`;
+  if (itens.length === 1) return `Hoje é dia de receber de ${um(itens[0])}: ${brl(itens[0].valor)}.`;
+  const nomes = itens.slice(0, 3).map(x => `${um(x)} ${brl(x.valor)}`);
+  return `Hoje é dia de receber de ${nomes.join(', ')}${itens.length > 3 ? ` e mais ${itens.length - 3}` : ''}.`;
+};
 const nomeDe = email => primeiro(membros.find(m => m.id === email)?.nome || email);
 
 let enviadas = 0;
@@ -65,14 +89,20 @@ for (const m of comPush) {
   // 2. Financeiro (a partir das 9h, uma vez por dia, só admins): pagamentos vencendo hoje ou vencidos.
   if (prefs.financeiro && m.papel === 'admin' && s.diaFin !== L.dia && L.hora >= 9) {
     s.diaFin = L.dia;
-    const meus = await docs(db.collection('pessoal').doc(email).collection('lancamentos'));
-    const pend = [...lancamentos, ...meus].filter(l => l.status === 'pendente' && l.vencimento && l.vencimento <= L.dia);
+    const pes = db.collection('pessoal').doc(email);
+    const meus = await docs(pes.collection('lancamentos'));
+    const meusCli = await docs(pes.collection('clientes'));
+    // 2a. "Hoje é dia de receber de tal cliente" (Hoax e Pessoal, cada um com seus clientes).
+    const rec = [...receberHoje(lancamentos, clientes, L.dia), ...receberHoje(meus, meusCli, L.dia)];
+    if (rec.length) msgs.push({ body: textoReceber(rec), tag: 'receber' });
+    // 2b. O resto: contas a pagar hoje e tudo o que venceu e não foi pago.
+    const pend = [...lancamentos, ...meus].filter(l => l.status === 'pendente' && l.vencimento && l.vencimento <= L.dia && !(l.tipo === 'entrada' && l.vencimento === L.dia));
     const vencidos = pend.filter(l => l.vencimento < L.dia), hoje = pend.filter(l => l.vencimento === L.dia);
     const receber = pend.filter(l => l.tipo === 'entrada').reduce((a, l) => a + Number(l.valor || 0), 0);
     const pagar = pend.filter(l => l.tipo !== 'entrada').reduce((a, l) => a + Number(l.valor || 0), 0);
     if (pend.length) {
       const t = [];
-      if (hoje.length) t.push(`${hoje.length === 1 ? '1 pagamento vence' : hoje.length + ' pagamentos vencem'} hoje`);
+      if (hoje.length) t.push(`${hoje.length === 1 ? '1 conta vence' : hoje.length + ' contas vencem'} hoje`);
       if (vencidos.length) t.push(`${vencidos.length === 1 ? '1 vencido' : vencidos.length + ' vencidos'}`);
       const v = [receber ? `${brl(receber)} a receber` : '', pagar ? `${brl(pagar)} a pagar` : ''].filter(Boolean).join(' e ');
       msgs.push({ body: `${t.join(' e ')}: ${v}.`, tag: 'financeiro' });
