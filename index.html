@@ -946,7 +946,7 @@ function htmlCliente(c){
   let fin='';
   if(isAdmin()||pessoal()){const t=totaisCliente(c.id);const ls_=D.lancamentos.filter(l=>l.cliente===c.id).sort((a,b)=>(dataLanc(b)||'').localeCompare(dataLanc(a)||''));
     fin=`<h2 class="sec">Financeiro</h2><div class="grid stats" style="grid-template-columns:1fr 1fr"><div class="stat"><div class="v money pos">${brl(t.recebido)}</div><div class="l">Já recebido</div></div><div class="stat"><div class="v money">${brl(t.receber)}</div><div class="l">A receber</div></div></div>
-    ${temFixo(c)?`<div class="box" style="margin-top:8px;white-space:normal">Valor fixo: ${esc(textoFixo(c))}</div>`:''}
+    <div class="box row" style="margin-top:8px;white-space:normal;gap:10px"><div class="grow">${temFixo(c)?`<b>Valor fixo:</b> ${esc(textoFixo(c))}`:'<span class="muted">Sem valor fixo. Defina o valor do serviço e os dias de receber, que o app lança todo mês e avisa no dia.</span>'}</div><button class="btn sm ${temFixo(c)?'':'pri'}" data-a="editFixo" data-id="${c.id}">${temFixo(c)?'Alterar':'Definir valor fixo'}</button></div>
     <div class="list" style="margin-top:8px">${ls_.slice(0,12).map(linhaLanc).join('')}</div><div class="acts"><button class="btn sm" data-a="novoLanc" data-cli="${c.id}">+ Lançamento</button></div>`}
   const contato=[c.contato,c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'',c.telefone?`<a href="https://wa.me/${esc(String(c.telefone).replace(/\D/g,'').replace(/^(?!55)/,'55'))}" target="_blank" rel="noopener">${esc(c.telefone)}</a>`:'',c.instagram?`<a href="https://instagram.com/${esc(String(c.instagram).replace(/^@/,''))}" target="_blank" rel="noopener">@${esc(String(c.instagram).replace(/^@/,''))}</a>`:''].filter(Boolean);
   const nIdeias=D.ideias.filter(i=>i.cliente===c.id&&!i.usada).length;
@@ -1340,6 +1340,7 @@ const A={
     abrirFolha(formDemanda(null,{cliente:i.cliente,titulo:t.length>80?t.slice(0,77)+'...':t,briefing:i.texto,tipo:i.formato||'',ideia:i.id,resp:ui.eu&&D.membros.length>1?[]:[ui.eu?.email].filter(Boolean)}))},
   conectarDrive:async x=>{if(await conectarDrive()){atualizarFolha();toast('Drive conectado. Toque em + Arquivo para escolher.')}},
   editCliente:x=>abrirFolha(formCliente(cliente(x.id))),
+  editFixo:x=>{abrirFolha(formCliente(cliente(x.id)));const b=$('#sheet .fixo');if(b){b.scrollIntoView({block:'start'});$('#sheet input[name=fixoValor]')?.focus()}},
   delCliente:async x=>{const c=cliente(x.id);const n=D.demandas.filter(d=>d.cliente===x.id).length;
     if(!confirm(`Excluir ${c.nome}?${n?` As ${n} demandas dele continuam salvas, mas ficam sem cliente.`:''}`))return;await apagar('clientes',x.id);fecharFolha()},
   novoLanc:x=>abrirFolha(formLanc(null,{cliente:x.cli||''})),
