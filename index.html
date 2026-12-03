@@ -157,8 +157,10 @@ button.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .card.cor,.kc.cor{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--surface))}
 .kc.cor{background:color-mix(in srgb,var(--c) 9%,var(--bg))}
 .chip.cli{background:color-mix(in srgb,var(--c) 30%,transparent);color:var(--ink);font-weight:700}
-.chip.cli::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chip.cli::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}
 .cores{display:flex;flex-wrap:wrap;gap:8px}
+.cores span{width:30px!important;height:30px!important}
+i.pt{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}
 .cores label{cursor:pointer}
 .cores input{position:absolute;opacity:0;pointer-events:none}
 .cores span{display:block;width:34px;height:34px;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
@@ -170,7 +172,7 @@ button.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .cal .ev.cc{color:var(--ink);border-left-color:var(--c);background:color-mix(in srgb,var(--c) 48%,var(--surface2))}
 .cal .ev.feito{opacity:.45;text-decoration:line-through}
 .cal .ev.late{box-shadow:inset 0 0 0 1px var(--bad)}
-@media (max-width:600px){.cal .d{min-height:58px}.cal .ev{font-size:0;height:6px;padding:0;border-left:0;background:currentColor}.cal .ev.cc{background:var(--c)}}
+@media (max-width:600px){.cal .d{min-height:58px}.cal .ev{font-size:0;height:6px;padding:0;border-left:0;background:currentColor}.cal .ev.cc{background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}}
 
 /* Folha (modal) */
 #sheet .back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -398,7 +400,10 @@ const LISTAS={
   formas:['Pix','Transferência','Boleto','Cartão','Débito','Dinheiro']
 };
 const NOMES_LISTAS={servicos:'Serviços dos clientes',tipos:'Tipos de demanda',catEntrada:'Categorias de entrada',catSaida:'Categorias de despesa',formas:'Formas de pagamento'};
-const CORES=[['#6E9BEF','Azul'],['#5FB878','Verde'],['#8B7CF6','Roxo'],['#E8A33D','Amarelo'],['#D16BA5','Rosa'],['#2BB0A6','Turquesa'],['#EA5814','Laranja'],['#A47148','Marrom'],['#E5484D','Vermelho'],['#8C8780','Cinza']];
+// As 10 primeiras continuam sendo as automáticas (para não mudar a cor de quem nunca escolheu).
+const CORES=[['#6E9BEF','Azul'],['#5FB878','Verde'],['#8B7CF6','Roxo'],['#E8A33D','Amarelo'],['#D16BA5','Rosa'],['#2BB0A6','Turquesa'],['#EA5814','Laranja'],['#A47148','Marrom'],['#E5484D','Vermelho'],['#8C8780','Cinza'],
+  ['#7FC8F8','Azul-claro'],['#2F4A8A','Azul-marinho'],['#8FD9B6','Menta'],['#2E7D4F','Verde-escuro'],['#B5CC3A','Verde-limão'],['#C3A6F0','Lilás'],['#F7A8C4','Rosa-claro'],['#FF7A6B','Coral'],['#F4B48C','Pêssego'],['#F2D541','Amarelo-vivo'],['#C99A2E','Mostarda'],['#8E2C48','Vinho'],['#D9C3A0','Bege'],['#4A4A4A','Grafite'],['#111111','Preto'],['#FFFFFF','Branco']];
+const CORES_AUTO=CORES.slice(0,10);
 const nomeDe=(arr,id)=>(arr.find(x=>x.id===id)||{}).nome||'';
 
 /* ================= Dados ================= */
@@ -470,11 +475,11 @@ const nomeCliente=id=>cliente(id)?.nome||'';
 // Cor do cliente: a escolhida, ou uma automática fixa (pela ordem de cadastro) para quem ainda não tem
 function corCliente(id){const c=cliente(id);if(!c)return '';if(c.cor)return c.cor;
   const sem=D.clientes.filter(x=>!x.cor).sort((a,b)=>(a.criado||0)-(b.criado||0)||a.nome.localeCompare(b.nome));
-  const livres=CORES.map(([x])=>x).filter(x=>!D.clientes.some(k=>k.cor===x));const pal=livres.length?livres:CORES.map(([x])=>x);
+  const livres=CORES_AUTO.map(([x])=>x).filter(x=>!D.clientes.some(k=>k.cor===x));const pal=livres.length?livres:CORES_AUTO.map(([x])=>x);
   return pal[sem.findIndex(x=>x.id===id)%pal.length]}
 const chipCliente=id=>{const n=nomeCliente(id);if(!n)return '';const c=corCliente(id);return `<span class="chip cli" style="--c:${esc(c)}">${esc(n)}</span>`};
 // Cor para um cliente novo: a primeira da paleta que ainda ninguém usa
-function proxCor(){const usadas=D.clientes.map(c=>c.cor);return (CORES.find(([c])=>!usadas.includes(c))||CORES[D.clientes.length%CORES.length])[0]}
+function proxCor(){const usadas=D.clientes.map(c=>c.cor),pal=CORES.slice(0,-2);return (pal.find(([c])=>!usadas.includes(c))||pal[D.clientes.length%pal.length])[0]}
 const pontoCor=c=>c?`<i class="pt" style="background:${esc(c)}"></i>`:'';
 const demanda=id=>D.demandas.find(d=>d.id===id);
 const membro=e=>D.membros.find(m=>m.id===e||m.email===e);
