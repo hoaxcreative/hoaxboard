@@ -993,7 +993,7 @@ function formCliente(c){
   <div class="two">${fld('Status',`<select name="status">${opts(CLI_ST,c.status)}</select>`)}${fld('Pessoa de contato',`<input name="contato" value="${esc(c.contato||'')}">`)}</div>
   <div class="two">${fld('WhatsApp',`<input name="telefone" inputmode="tel" value="${esc(c.telefone||'')}">`)}${fld('Instagram',`<input name="instagram" value="${esc(c.instagram||'')}" placeholder="@perfil">`)}</div>
   ${fld('E-mail',`<input type="email" name="email" value="${esc(c.email||'')}">`)}
-  <div class="fld"><span>Cor no calendário</span><div class="cores">${(()=>{const atual=c.cor||(c.id?corCliente(c.id):proxCor());const lista=CORES.some(([x])=>x===atual)||!atual?CORES:[[atual,'Atual'],...CORES];
+  <div class="fld"><span>Cor do cliente (aparece nas demandas e no calendário)</span><div class="cores">${(()=>{const atual=c.cor||(c.id?corCliente(c.id):proxCor());const lista=CORES.some(([x])=>x===atual)||!atual?CORES:[[atual,'Atual'],...CORES];
     return lista.map(([x,n])=>`<label title="${n}"><input type="radio" name="cor" value="${x}" ${x===atual?'checked':''} aria-label="${n}"><span style="--c:${x}"></span></label>`).join('')})()}</div></div>
   ${fld('Serviços',`<div class="picks">${[...new Set([...(D.listas.servicos||[]),...(c.servicos||[])])].map(s=>`<label><input type="checkbox" name="servicos" value="${esc(s)}" ${(c.servicos||[]).includes(s)?'checked':''}>${esc(s)}</label>`).join('')}</div>`)}
   ${fld('Observações',`<textarea name="obs">${esc(c.obs||'')}</textarea>`)}
