@@ -1542,7 +1542,14 @@ document.documentElement.dataset.theme=ls.get('hb-tema','dark');
 montarIntro();
 render();
 conectarFirebase();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  // Quando sai versão nova, o app se recarrega sozinho (só se já tinha uma versão antes, e não no meio de um formulário).
+  const tinha=!!navigator.serviceWorker.controller;let recarregou=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinha||recarregou)return;recarregou=true;
+    const ir=()=>location.reload();if(ui.sheet&&ui.sheet.tipo==='form')document.addEventListener('visibilitychange',ir,{once:true});else ir()});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{});
+}
 </script>
 </body>
 </html>

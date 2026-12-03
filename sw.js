@@ -1,6 +1,6 @@
 // Deixa o app abrir mesmo sem internet. Arquivos do app: tenta a rede primeiro (para pegar atualizações).
 // Fontes e bibliotecas do Firebase: usa o que já está guardado.
-const CACHE = 'hoaxboard-v13';
+const CACHE = 'hoaxboard-v14';
 const APP = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './icon-180.png', './icon-192.png', './icon-512.png', './icon.svg', './logo.svg'];
 
 self.addEventListener('install', e => {
@@ -14,7 +14,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    e.respondWith(fetch(req).then(res => {
+    // no-cache: confere sempre com o GitHub se há versão nova (o navegador guardava a página por 10 minutos).
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
     return;
