@@ -190,6 +190,7 @@ button.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .fixo p{font-size:12px;margin:0 0 12px}
 form:has(select[name=fixoVezes] option[value="1"]:checked) .p2{display:none}
 form:has(select[name=fixoVezes] option[value="1"]:checked) .v1{visibility:hidden}
+form:has(select[name=partes] option[value="1"]:checked) .lp2{display:none}
 .picks{display:flex;flex-wrap:wrap;gap:6px}
 .picks label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;background:var(--surface)}
 .picks input{accent-color:var(--accent)}
@@ -1010,6 +1011,9 @@ function formLanc(l,pre={}){
     return fld('Quanto você recebeu na sua conta (R$)',`<input name="minhaParte" inputmode="decimal" placeholder="0,00" value="${v!=null&&v!==''?String(v).replace('.',','):''}"><span class="muted" style="font-weight:400">Só você vê esse valor.</span>`)})():''}
   ${l.tipo==='entrada'?`<label class="check" style="border:0"><input type="checkbox" name="nf" ${l.nf?'checked':''}><span>Nota fiscal emitida</span></label>`:''}
   ${fld('Observações',`<textarea name="obs" style="min-height:60px">${esc(l.obs||'')}</textarea>`)}
+  ${novo?`<div class="fixo"><div class="two">${fld('Como paga',`<select name="partes"><option value="1">Tudo de uma vez</option><option value="2">Em duas parcelas</option></select>`)}<div class="lp2">${fld('Valor da 1ª parcela (R$)',`<input name="lv1" inputmode="decimal" placeholder="Metade">`)}</div></div>
+  <div class="two lp2">${fld('Data da 2ª parcela',`<input type="date" name="venc2" value="${esc(l.vencimento?addDias(l.vencimento,15):'')}">`)}${fld('Valor da 2ª parcela (R$)',`<input name="lv2" inputmode="decimal" placeholder="Metade">`)}</div>
+  <p class="muted lp2">O "Valor" lá em cima é o total. A 1ª parcela vence na data de "Vencimento". Deixe as parcelas em branco para dividir na metade.</p></div>`:''}
   ${novo?fld('Repetir todo mês por',`<select name="repetir">${[1,2,3,6,12].map(n=>`<option value="${n}">${n===1?'Não repetir':n+' meses'}</option>`).join('')}</select>`):''}
   <div class="acts"><button class="btn pri">Salvar</button><button type="button" class="btn ghost" data-a="fechar">Cancelar</button><span class="sp"></span>${novo?'':`<button type="button" class="btn danger ghost" data-a="delLanc" data-id="${l.id}">Excluir</button>`}</div></form>`;
 }
@@ -1024,6 +1028,20 @@ async function enviarLanc(f,id){
   if(l.status==='pago'&&!l.pagoEm)l.pagoEm=hoje();
   if(l.status!=='pago')l.pagoEm='';
   const rep=Number(fd.get('repetir')||1);
+  if(!id&&fd.get('partes')==='2'){
+    const txt=k=>String(fd.get(k)||'').trim(),total=l.valor;
+    let v1=txt('lv1')?num(txt('lv1')):null,v2=txt('lv2')?num(txt('lv2')):null;
+    if(v1==null&&v2==null){v1=Math.round(total*50)/100;v2=Math.round((total-v1)*100)/100}
+    else if(v1==null)v1=Math.round((total-v2)*100)/100;else if(v2==null)v2=Math.round((total-v1)*100)/100;
+    if(Math.abs(v1+v2-total)>0.009||v1<=0||v2<=0){toast(`As duas parcelas somam ${brl(v1+v2)}, mas o valor é ${brl(total)}.`);throw new Error('partes')}
+    const venc2=txt('venc2');if(!venc2||!l.vencimento){toast('Coloque a data do vencimento e a data da 2ª parcela.');throw new Error('partes')}
+    const partes=[{...l,valor:v1,descricao:l.descricao+' (1ª parcela)'},{...l,valor:v2,vencimento:venc2,status:'pendente',pagoEm:'',descricao:l.descricao+' (2ª parcela)'}];
+    let n=0;
+    for(const [k,pt] of partes.entries())for(let i=0;i<rep;i++){
+      const c=await salvar('lancamentos',{...pt,id:'',criado:0,...(i?{status:'pendente',pagoEm:'',vencimento:addMeses(pt.vencimento,i)}:{})});n++;
+      if(minha&&k===0&&i===0&&l.status==='pago')await salvarMinhaParte(c.id,minha)}
+    fecharFolha();toast(`${n} lançamentos criados.`);return;
+  }
   const salvo=await salvar('lancamentos',l);
   if(!pessoal()&&(l.tipo==='entrada'||D.minhas[salvo.id]!=null))await salvarMinhaParte(salvo.id,minha);
   for(let i=1;i<rep;i++){const c=await salvar('lancamentos',{...l,id:'',criado:0,status:'pendente',pagoEm:'',vencimento:l.vencimento?addMeses(l.vencimento,i):'',descricao:l.descricao});if(minha)await salvarMinhaParte(c.id,minha)}
