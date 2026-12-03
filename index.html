@@ -72,6 +72,8 @@ h2.sec .n{color:var(--ink)}
 nav.tabs{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px}
 nav.tabs button{min-width:0;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--ink);font-size:11px;font-weight:700;white-space:nowrap}
 nav.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav.tabs button{position:relative}
+nav.tabs .badge{position:absolute;top:4px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font:700 10px/17px var(--mono);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 nav.tabs button svg{width:19px;height:19px;flex:none}
 nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 @media (min-width:700px){
@@ -808,7 +810,8 @@ function render(){
   const scroll=[...document.querySelectorAll('.board')].map(b=>b.scrollLeft);const navX=document.querySelector('nav.tabs')?.scrollLeft||0;
   app.innerHTML=`<header class="top"><button class="brand" data-a="tab" data-t="inicio" aria-label="Ir para o início"><img src="logo.svg" alt="hoax"><b>BOARD</b></button>
   <div class="seg esp">${[['hoax','Hoax'],['pessoal','Pessoal']].map(([k,n])=>`<button class="${ui.esp===k?'on':''}" data-a="esp" data-v="${k}">${n}</button>`).join('')}</div>
-  <nav class="tabs">${tabs.map(([k,n])=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-t="${k}">${I[k]}<span>${n}</span></button>`).join('')}</nav>${ui.eu?`<button class="eu" data-a="perfil" aria-label="Meu perfil">${avatar(ui.eu.email)}</button>`:''}</header>
+  <nav class="tabs">${tabs.map(([k,n])=>{const b=k==='financeiro'&&(isAdmin()||pessoal())?D.lancamentos.filter(l=>l.tipo==='entrada'&&l.status==='pendente'&&l.vencimento===hoje()).length:0;
+    return `<button class="${ui.tab===k?'on':''}" data-a="tab" data-t="${k}">${I[k]}<span>${n}</span>${b?`<i class="badge" title="Hoje é dia de receber">${b}</i>`:''}</button>`}).join('')}</nav>${ui.eu?`<button class="eu" data-a="perfil" aria-label="Meu perfil">${avatar(ui.eu.email)}</button>`:''}</header>
   ${pessoal()?`<div class="banner pes">Espaço pessoal: seus freelas. Só você vê o que está aqui.</div>`:''}
   ${ui.modo==='local'?`<div class="banner">Modo teste: os dados ficam só neste aparelho até o Firebase ser configurado.</div>`:''}
   <main>${tela}</main>
