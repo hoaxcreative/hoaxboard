@@ -1,0 +1,34 @@
+name: Aviso de teste
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/teste-aviso.yml]
+permissions:
+  contents: read
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: notificacoes
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-audit --no-fund
+      - env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          sed '/^const db/,$d' enviar.mjs > teste.mjs
+          cat >> teste.mjs <<'FIM'
+          import fs from 'fs';
+          try {
+            const dono = fs.readFileSync('../firebase-config.js', 'utf8').match(/HOAX_DONO.*?"(.+?)"/)[1];
+            const m = await admin.firestore().doc('membros/' + dono).get();
+            const tokens = m.get('push.tokens') || [];
+            if (!tokens.length) throw { code: 'nenhum aparelho ativado' };
+            const body = 'Já passou da meia-noite. Anote onde parou e continue amanhã com a cabeça fresca.';
+            const r = await admin.messaging().sendEachForMulticast({ tokens, data: { title: 'HOAX BOARD', body, tag: 'teste', url: './' }, webpush: { headers: { Urgency: 'high' } } });
+            console.log('Enviados:', r.successCount, 'Erros:', r.responses.map(x => x.error?.code).filter(Boolean).join());
+            if (!r.successCount) process.exit(1);
+          } catch (e) { console.log('Erro:', e.code || 'desconhecido'); process.exit(1); }
+          FIM
+          node teste.mjs
