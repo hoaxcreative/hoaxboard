@@ -70,7 +70,7 @@ h2.sec .n{color:var(--ink)}
 
 /* Navegação */
 nav.tabs{order:3;flex:1 1 100%;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
-nav.tabs button{flex:1 0 auto;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--ink);font-size:clamp(9px,2.75vw,11px);font-weight:700;white-space:nowrap}
+nav.tabs button{flex:1 0 auto;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--ink);font-size:clamp(8.5px,2.5vw,11px);font-weight:700;white-space:nowrap}
 nav.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 nav.tabs button{position:relative}
 nav.tabs .badge{position:absolute;top:4px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font:700 10px/17px var(--mono);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
@@ -85,8 +85,10 @@ nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:var
   .brand{flex:0 0 auto}
   nav.tabs{order:0;flex:1 1 auto;justify-content:center}
 }
+@media (min-width:700px) and (max-width:899px){nav.tabs button{padding:9px 9px;font-size:13px}nav.tabs button svg{display:none}}
 @media (min-width:900px) and (max-width:1239px){.top{gap:10px 8px}nav.tabs button{padding:9px 9px;gap:5px;font-size:13px}nav.tabs button svg{width:16px;height:16px}}
 @media (min-width:900px) and (max-width:1059px){nav.tabs button svg{display:none}}
+@media (min-width:900px) and (max-width:959px){nav.tabs button{padding:9px 7px}}
 
 /* Cartões e listas */
 .grid{display:grid;gap:10px}
@@ -235,8 +237,7 @@ form:has(select[name=partes] option[value="1"]:checked) .lp2{display:none}
 @media (min-width:700px){.cron{right:auto;max-width:460px}}
 .cron .abre{all:unset;cursor:pointer;flex:1;min-width:0}.cron .abre:focus-visible{outline:2px solid var(--accent);border-radius:8px}
 .cron .abre .t,.cron .abre .muted{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cron .abre .t{font-size:13px}.cron .abre .muted{font-size:11px}
-.cron b.rel,.crono b{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.crono{display:flex;align-items:center;gap:12px;flex-wrap:wrap;white-space:normal}.crono b{font-size:22px}
+.cron b.rel{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .hor{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:120px;align-items:end;border-bottom:1px solid var(--line)}
 .hor div{height:100%;display:flex;align-items:flex-end;justify-content:center}.hor i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:var(--info)}.hor i.fora{background:#EA5814}
 .hor div:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -244,8 +245,11 @@ form:has(select[name=partes] option[value="1"]:checked) .lp2{display:none}
 .hor-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:0 0 12px}.hor-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--info)}.hor-leg i.fora{background:#EA5814}
 .hor-dica{min-height:18px;font-size:12px;color:var(--muted);margin-top:8px}
 .dica{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;border-left:4px solid var(--accent)}
-.chip.gira{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);font-variant-numeric:tabular-nums}
-.kc .foot .fim{display:flex;gap:6px;align-items:center}.next.on{border-color:var(--accent);color:var(--accent)}
+.cron-ini{margin-bottom:12px;display:grid;gap:12px;border-left:4px solid var(--accent)}
+.cron-ini .linha{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cron-ini .linha .grow{flex:1 1 180px;min-width:0}
+.cron-ini .sel{flex:1 1 200px;width:100%;max-width:520px}
+.cron-ini .num{font-family:var(--mono);font-weight:700;font-size:clamp(30px,10vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.cron-ini .pe{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .bal-cols{display:grid;gap:0 12px}@media (min-width:700px){.bal-cols{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 .monthnav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .monthnav b{font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:18px;flex:1;max-width:240px;text-align:center}
@@ -256,6 +260,29 @@ form:has(select[name=partes] option[value="1"]:checked) .lp2{display:none}
 .hbar{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
 .hbar .tr{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
 .hbar .tr i{display:block;height:100%;background:var(--accent);border-radius:999px}
+
+/* Planner */
+.pl-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pl-sem button{border:1px solid var(--glass-brd);background:var(--glass);border-radius:14px;padding:8px 2px 9px;display:grid;justify-items:center;gap:3px}
+.pl-sem small{font:11px var(--mono);color:var(--muted)}.pl-sem b{font-size:18px;font-weight:800}
+.pl-sem i{display:block;width:min(30px,70%);height:4px;border-radius:4px;background:var(--line);overflow:hidden}.pl-sem i em{display:block;height:100%;background:var(--ok)}.pl-sem i.nada{visibility:hidden}
+.pl-sem .hj b{color:var(--accent)}:root[data-esp="pessoal"] .pl-sem .hj b{color:var(--info)}
+.pl-sem .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pl{display:grid;gap:14px 20px}
+@media (min-width:900px){.pl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.pl>div>h2.sec:first-child{margin-top:4px}
+.pl-prog{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:13px}.pl-prog i{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.pl-prog i em{display:block;height:100%;background:var(--ok);border-radius:8px}
+.pl-novo{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pl-novo #planT{flex:1 1 100%;font-size:16px;padding:11px 12px}
+#planH{flex:0 1 104px}#planR{flex:0 1 132px}.pl-novo .btn.pri{margin-left:auto;flex:none}
+@media (max-width:420px){.pl-novo{gap:6px}.pl-novo .btn.pri{padding:8px 11px}}
+.pl-item{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 12px;border:1px solid var(--glass-brd);background:var(--glass);border-radius:14px}
+.pl-item input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0}
+.pl-item .txt{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;padding:8px 0}.pl-item .txt:focus-visible{outline:2px solid var(--accent);border-radius:8px}
+.pl-item .txt .t{display:block;font-size:15px;font-weight:600}
+.pl-item.ok .txt .t{text-decoration:line-through;color:var(--muted);font-weight:500}
+.pl-item .est{border:0;background:none;width:38px;height:38px;flex:none;color:var(--muted);display:grid;place-items:center}.pl-item .est.on{color:var(--warn)}
+.pl-item .est.on svg{fill:currentColor}
+.pl-nota{width:100%;min-height:130px;resize:vertical;line-height:1.5;font-size:16px;display:block}
 
 /* Login */
 .login{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
@@ -431,12 +458,12 @@ const nomeDe=(arr,id)=>(arr.find(x=>x.id===id)||{}).nome||'';
 const COLS=['clientes','demandas','lancamentos','anexos','membros'];
 // Dois espaços: "hoax" (compartilhado entre os sócios) e "pessoal" (freelas de cada um, só a própria conta vê).
 // D.clientes, D.demandas, D.lancamentos e D.anexos apontam para o espaço aberto no momento (ui.esp).
-const ESPACOS=['clientes','demandas','lancamentos','anexos','comentarios','ideias'];
-const E={hoax:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],ideias:[]},pessoal:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],ideias:[]}};
-const D={membros:[],listas:{...LISTAS},minhas:{}};
+const ESPACOS=['clientes','demandas','lancamentos','anexos','comentarios','ideias','tempos'];
+const E={hoax:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],ideias:[],tempos:[]},pessoal:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],ideias:[],tempos:[]}};
+const D={membros:[],listas:{...LISTAS},minhas:{},planner:[]};
 for(const c of ESPACOS)Object.defineProperty(D,c,{get:()=>E[ui.esp][c],set:v=>{E[ui.esp][c]=v},enumerable:true});
 // D.minhas: quanto EU recebi em cada entrada (id do lançamento → valor). Fica numa área do banco que só a própria conta lê.
-const ui={esp:ls.get('hb-esp','hoax')==='pessoal'?'pessoal':'hoax',tab:'demandas',demView:'quadro',fechados:new Set(ls.get('hb-fechados',['entregues'])),busca:'',fCli:'',fResp:'',
+const ui={esp:ls.get('hb-esp','hoax')==='pessoal'?'pessoal':'hoax',tab:'inicio',demView:'quadro',fechados:new Set(ls.get('hb-fechados',['entregues'])),busca:'',fCli:'',fResp:'',
   calMes:mesDe(hoje()),balMes:mesDe(hoje()),finMes:mesDe(hoje()),finFiltro:'todos',cliBusca:'',sheet:null,eu:null,modo:'local',pronto:false,carregado:{}};
 const fb={ready:false,subs:[]};
 
@@ -444,7 +471,7 @@ function carregarLocal(){
   const j=ls.get('hoaxboard',null);
   if(j){for(const c of ESPACOS)E.hoax[c]=j[c]||[];D.membros=j.membros||[];D.listas={...LISTAS,...(j.listas||{})}}
   const pj=ls.get('hoaxboard-pes',null);if(pj)for(const c of ESPACOS)E.pessoal[c]=pj[c]||[];
-  D.minhas=ls.get('hoaxboard-minhas',{});
+  D.minhas=ls.get('hoaxboard-minhas',{});D.planner=ls.get('hoaxboard-planner',[]);
   ui.eu={email:'voce@hoax',nome:'Você',papel:'admin'};
   if(!D.membros.length)D.membros=[{id:'voce@hoax',email:'voce@hoax',nome:'Você',papel:'admin'}];
 }
@@ -518,14 +545,18 @@ const porPrazo=(a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999')||(a.titul
 const dataLanc=l=>l.status==='pago'?(l.pagoEm||l.vencimento):l.vencimento;
 const lancAtrasado=l=>l.status==='pendente'&&l.vencimento&&l.vencimento<hoje();
 /* ----- Cronômetro ----- */
-// Cada demanda guarda as sessões em tempos: {idSessao:{por,ini,fim}}. Sem fim = rodando agora.
+// Cronômetro geral: um registro por vez que a pessoa ligou, {id,por,ini,fim,cliente,manual}. Sem fim = rodando agora.
+// No espaço Pessoal fica em pessoal/{email}/tempos. Na Hoax fica na coleção comentarios com tipo:'tempo',
+// porque as regras do Firestore já liberam essa coleção para a equipe (assim não precisa publicar regra nova).
+// Na v19 o tempo era de cada demanda (demanda.tempos: {idSessao:{por,ini,fim}}); o que foi registrado lá continua contando.
 // Grava só o campo da sessão (e não a demanda inteira), para um sócio não apagar o tempo do outro.
 const HORAS_ESQUECIDO=5;
 const sessoes=d=>Object.entries(d.tempos||{}).map(([sid,s])=>({sid,...s})).sort((a,b)=>a.ini-b.ini);
 const durSessao=s=>Math.max(0,(s.fim||Date.now())-s.ini);
-const tempoTotal=d=>sessoes(d).reduce((t,s)=>t+durSessao(s),0);
-const minhaSessao=d=>sessoes(d).find(s=>!s.fim&&s.por===ui.eu?.email);
-function rodando(){const l=[];for(const esp of ['hoax','pessoal'])for(const d of E[esp].demandas)for(const s of sessoes(d))if(!s.fim&&s.por===ui.eu?.email)l.push({esp,d,s});return l.sort((a,b)=>b.s.ini-a.s.ini)}
+// Todos os registros dos espaços pedidos, os gerais e os antigos das demandas (com dem = id da demanda)
+const registros=(...esps)=>esps.flatMap(esp=>[...E[esp].tempos.map(t=>({...t,sid:t.id,esp})),...E[esp].demandas.flatMap(d=>sessoes(d).map(s=>({...s,esp,dem:d.id,cliente:d.cliente})))]);
+const rodando=()=>registros('hoax','pessoal').filter(s=>!s.fim&&s.por===ui.eu?.email).sort((a,b)=>b.ini-a.ini);
+const nomeCli=s=>E[s.esp].clientes.find(c=>c.id===s.cliente)?.nome||'';
 const horas=ms=>{const m=Math.round(ms/6e4);return m<1&&ms>0?'<1min':m<60?m+'min':Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')};
 const relogio=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 // Texto que anda sozinho: base = tempo já fechado, inis = início de cada sessão aberta
@@ -541,23 +572,45 @@ function gravarSessao(esp,id,sid,val){
   }else salvarLocal();
   agendar();
 }
-function pararMeus(){const l=rodando();for(const {esp,d,s} of l)gravarSessao(esp,d.id,s.sid,{por:s.por,ini:s.ini,fim:Date.now()});return l}
+// muda = só os campos que mudam; null apaga o registro
+function gravarTempo(reg,muda){
+  const {esp,sid,dem}=reg;
+  if(dem)return gravarSessao(esp,dem,sid,muda&&{por:reg.por,ini:reg.ini,...(reg.fim?{fim:reg.fim}:{}),...(reg.manual?{manual:true}:{}),...muda});
+  const arr=E[esp].tempos,i=arr.findIndex(t=>t.id===sid),novo=muda?{...(i>=0?arr[i]:{id:sid,por:reg.por,ini:reg.ini,cliente:''}),...muda,tipo:'tempo'}:null;
+  E[esp].tempos=novo?(i>=0?arr.map((t,k)=>k===i?novo:t):[...arr,novo]):arr.filter(t=>t.id!==sid);
+  if(ui.modo==='nuvem'){
+    const col=esp==='pessoal'?fb.fs.collection('pessoal').doc(ui.eu.email).collection('tempos'):fb.fs.collection('comentarios');
+    (novo?col.doc(sid).set(limpar(novo)):col.doc(sid).delete()).catch(e=>toast('Não foi possível salvar o tempo ('+(e.code||e.message)+').'));
+  }else salvarLocal();
+  agendar();
+}
+function pararMeus(){const l=rodando(),n=Date.now();for(const s of l)gravarTempo(s,{fim:n});return l}
 // "90", "45min", "1h30", "1:30" ou "1,5h" → milissegundos
 function lerTempo(v){v=String(v||'').toLowerCase().replace(/\s/g,'').replace(',','.');let m;
   if(m=v.match(/^(\d+)[h:](\d{1,2})(m|min)?$/))return (+m[1]*60+ +m[2])*6e4;
   if(m=v.match(/^(\d+(?:\.\d+)?)h$/))return Math.round(m[1]*60)*6e4;
   if(m=v.match(/^(\d+)(m|min)?$/))return m[1]*6e4;return 0}
-function chipTempo(d){const ss=sessoes(d);if(!ss.length)return '';
-  const ab=ss.filter(s=>!s.fim);return ab.length?`<span class="chip gira" title="Trabalhando agora: ${esc(ab.map(s=>primeiroNome(membro(s.por))||s.por).join(', '))}">● ${vivo(ss)}</span>`:`<span class="chip" title="Tempo de trabalho">◷ ${horas(tempoTotal(d))}</span>`}
-function barraCron(){const r=rodando()[0];if(!r)return '';const muito=durSessao(r.s)>HORAS_ESQUECIDO*36e5;
-  return `<div class="cron"><button class="abre" data-a="abrirCron" data-id="${r.d.id}" data-esp="${r.esp}"><span class="t">${esc(r.d.titulo||'Sem título')}</span><span class="muted">${muito?'Ligado há muito tempo. Esqueceu?':'Cronômetro ligado'+(naRotina(new Date().getHours())?'':' · fora do seu horário')}</span></button><b class="rel">${vivo([r.s])}</b><button class="btn sm pri" data-a="pararCron">Parar</button></div>`}
-function htmlTempo(d){
-  const ss=sessoes(d),eu=minhaSessao(d),ab=ss.some(s=>!s.fim);
-  return `<h2 class="sec">Tempo de trabalho</h2>
-  <div class="box crono"><b>${ab?vivo(ss):horas(tempoTotal(d))}</b><span class="sp" style="flex:1"></span>${eu?`<button class="btn pri" data-a="pararCron">Parar</button>`:aberta(d)?`<button class="btn pri" data-a="cron" data-id="${d.id}">▶ Começar</button>`:''}</div>
-  ${ss.length?`<div class="box bal" style="margin-top:8px">${ss.slice().reverse().map(s=>`<div><span>${esc(primeiroNome(membro(s.por))||s.por)} · ${quando(s.ini)}${s.manual?' · à mão':''}</span><span style="flex:none;display:flex;gap:6px;align-items:center"><b>${s.fim?horas(durSessao(s)):'agora'}</b>${s.fim&&s.por===ui.eu?.email?`<button class="btn sm ghost" data-a="ajTempo" data-id="${d.id}" data-sid="${s.sid}">Corrigir</button><button class="del x" style="width:28px;height:28px;font-size:14px" data-a="delTempo" data-id="${d.id}" data-sid="${s.sid}" aria-label="Apagar este tempo">×</button>`:''}</span></div>`).join('')}</div>`:''}
-  <form class="row" style="margin-top:8px" data-form="tempo" data-id="${d.id}"><input class="inp grow" name="t" placeholder="Esqueceu de ligar? Ex.: 45min ou 1h30"><button class="btn sm">Somar</button></form>`;
+const avisoCron=s=>durSessao(s)>HORAS_ESQUECIDO*36e5?'Ligado há muito tempo. Esqueceu?':naRotina(new Date().getHours())?'':'Fora do seu horário';
+function barraCron(){const r=rodando()[0];if(!r)return '';
+  return `<div class="cron"><button class="abre" data-a="tab" data-t="inicio"><span class="t">${esc(nomeCli(r)||'Trabalhando')}</span><span class="muted">${avisoCron(r)||'Cronômetro ligado'}</span></button><b class="rel">${vivo([r])}</b><button class="btn sm pri" data-a="pararCron">Parar</button></div>`}
+const clientesDe=esp=>E[esp].clientes.filter(c=>(c.status||'ativo')==='ativo').sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>({id:c.id,nome:c.nome}));
+// Cronômetro da página inicial: geral, com cliente opcional. O tempo aparece em Produtividade.
+function cronInicio(){
+  const r=rodando()[0],zero=parse(hoje()).getTime();
+  const deHoje=registros('hoax','pessoal').filter(s=>s.por===ui.eu?.email&&(s.fim||Date.now())>zero).map(s=>({...s,ini:s.manual?s.ini:Math.max(s.ini,zero)}));
+  const pe=`<div class="pe"><span>Hoje: ${deHoje.length?(r?vivo(deHoje):horas(deHoje.reduce((t,s)=>t+durSessao(s),0))):'nada ainda'}</span><span><a href="#" data-a="verTempos">Meus registros</a> · <a href="#" data-a="tab" data-t="produtividade">Ver em Produtividade</a></span></div>`;
+  const lista=clientesDe(r?r.esp:ui.esp);
+  if(r&&r.cliente&&!lista.some(c=>c.id===r.cliente))lista.push({id:r.cliente,nome:nomeCli(r)||'Cliente'});
+  const cli=r?r.cliente||'':lista.some(c=>c.id===ui.cronCli)?ui.cronCli:'';
+  return `<div class="card cron-ini"><div class="sub" style="margin:0">Cronômetro${r&&avisoCron(r)?' · '+avisoCron(r):''}</div>
+  <div class="linha"><div class="num">${r?vivo([r]):relogio(0)}</div><select class="sel" data-ch="cronCli" aria-label="Cliente (opcional)" ${r?.dem?'disabled':''}>${opts(lista,cli,'Sem cliente (opcional)')}</select>${r?'<button class="btn pri" data-a="pararCron">■ Parar</button>':'<button class="btn pri" data-a="cron">▶ Começar</button>'}</div>${pe}</div>`;
 }
+function linhaTempo(s){const nome=s.dem?E[s.esp].demandas.find(d=>d.id===s.dem)?.titulo:'';
+  return `<div><span>${quando(s.ini)}${nomeCli(s)?' · '+esc(nomeCli(s)):''}${nome?' · '+esc(nome):''}${s.manual?' · à mão':''}</span><span style="flex:none;display:flex;gap:6px;align-items:center"><b>${s.fim?horas(durSessao(s)):'agora'}</b>${s.fim?`<button class="btn sm ghost" data-a="ajTempo" data-sid="${s.sid}">Corrigir</button><button class="del x" style="width:28px;height:28px;font-size:14px" data-a="delTempo" data-sid="${s.sid}" aria-label="Apagar este tempo">×</button>`:''}</span></div>`}
+function htmlTempos(){const l=registros('hoax','pessoal').filter(s=>s.por===ui.eu?.email).sort((a,b)=>b.ini-a.ini);
+  return `${cab('Meus registros')}<form data-form="tempo"><p class="muted" style="font-size:13px;margin:0 0 8px">Esqueceu de ligar o cronômetro? Some o tempo de hoje aqui.</p>
+  <div class="two">${fld('Tempo','<input name="t" placeholder="Ex.: 45min ou 1h30">')}${fld('Cliente (opcional)',`<select name="cli">${opts(clientesDe(ui.esp),'','Sem cliente')}</select>`)}</div><div class="acts"><button class="btn pri">Somar</button></div></form>
+  <h2 class="sec">Últimos registros</h2>${l.length?`<div class="box bal">${l.slice(0,30).map(linhaTempo).join('')}</div>`:vazio('Nenhum tempo registrado ainda.')}`}
 /* ----- Horários de trabalho ----- */
 // Rotina: o horário em que cada pessoa QUER trabalhar. Fica na área que só a própria conta lê.
 const rotina=()=>({de:9,ate:19,...(ui.rotina||ls.get('hb-rotina',{}))});
@@ -567,7 +620,7 @@ async function salvarRotina(v){ui.rotina=v;ls.set('hb-rotina',v);
   if(ui.modo==='nuvem')fb.fs.collection('pessoal').doc(ui.eu.email).collection('ajustes').doc('rotina').set(v).catch(e=>toast('Não foi possível salvar o horário ('+(e.code||e.message)+').'))}
 // Sessões cronometradas de uma pessoa. As somadas à mão ficam de fora: não se sabe a que horas foram.
 // As próprias incluem o espaço Pessoal; as de outra pessoa, só a Hoax.
-const sessoesDe=email=>[...E.hoax.demandas,...(email===ui.eu?.email?E.pessoal.demandas:[])].flatMap(sessoes).filter(s=>s.por===email&&!s.manual);
+const sessoesDe=email=>registros('hoax',...(email===ui.eu?.email?['pessoal']:[])).filter(s=>s.por===email&&!s.manual);
 // Divide cada sessão nas horas do relógio em que ela aconteceu: [{dia,h,ms}]
 function fatias(ss){const out=[];for(const s of ss){let t=s.ini;const fim=s.fim||Date.now();
   while(t<fim){const d=new Date(t),prox=new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()+1).getTime(),ate=Math.min(fim,prox);out.push({dia:iso(d),h:d.getHours(),ms:ate-t});t=ate}}return out}
@@ -579,7 +632,7 @@ function htmlHorarios(m){
   const tit=`<h2 class="sec">${eu?'Meus horários':'Horários de '+esc(primeiroNome(membro(email)))}</h2>`;
   const R=rotina(),tot=somaMs(l);
   const botao=`<div class="acts" style="margin-top:10px"><button class="btn sm" data-a="editRotina">Meu horário ideal: ${R.de}h às ${R.ate}h</button></div>`;
-  if(!tot)return tit+vazio('Ligue o cronômetro nas demandas para ver aqui em que horários o trabalho acontece.')+(eu?botao:'');
+  if(!tot)return tit+vazio('Ligue o cronômetro na página inicial para ver aqui em que horários o trabalho acontece.')+(eu?botao:'');
   const madr=somaMs(l,x=>ehMadrugada(x.h)),fora=somaMs(l,x=>!naRotina(x.h)),noites=new Set(l.filter(x=>ehMadrugada(x.h)).map(x=>x.dia)).size;
   const pAnt=somaMs(ant)?pct(somaMs(ant,x=>ehMadrugada(x.h)),somaMs(ant)):null;
   const hs=Array.from({length:24},(_,h)=>somaMs(l,x=>x.h===h)),max=Math.max(...hs);
@@ -622,6 +675,88 @@ function dicas(){
 }
 function cartaoDica(){const l=dicas(),t=l[(ui.dica||0)%l.length];
   return `<div class="card dica"><div class="grow" style="flex:1;min-width:180px"><div class="sub" style="margin:0 0 3px">Dica</div><div class="t">${esc(t)}</div></div><button class="btn sm ghost" data-a="outraDica">Outra dica</button></div>`}
+/* ----- Planner do dia ----- */
+// Checklist pessoal de cada dia. Fica em pessoal/{email}/planner, que só a própria conta lê; é um só para Hoax e Pessoal.
+// Item: {id,t,dia,hora,rep,prio,ok,dem,esp}. Os que repetem começam em "dia", guardam cada dia riscado em feitos:{dia:true}
+// e param em "ate". Anotação do dia: {id:'nota-DIA',nota:true,dia,texto}.
+const REP_PLAN=[{id:'',nome:'Só neste dia'},{id:'dia',nome:'Todo dia'},{id:'uteis',nome:'Segunda a sexta'},{id:'semana',nome:'Toda semana'}];
+const planVazio=()=>({t:'',hora:'',rep:''});
+ui.plan=planVazio();ui.notas={};ui.planDia=''; // planDia vazio = hoje (vira sozinho à meia-noite)
+const diaPlan=()=>ui.planDia||hoje();
+const refPlan=id=>fb.fs.collection('pessoal').doc(ui.eu.email).collection('planner').doc(id);
+const itemPlan=id=>D.planner.find(p=>p.id===id);
+const erroPlan=e=>toast('Não foi possível salvar o planner ('+(e.code||e.message)+').');
+// Sem esperar a resposta do servidor: sem internet, o Firebase guarda e envia depois.
+function salvarPlan(o){
+  o={...o,id:o.id||novoId(),criado:o.criado||Date.now()};
+  D.planner=[...D.planner.filter(p=>p.id!==o.id),o];
+  if(ui.modo==='nuvem')refPlan(o.id).set(limpar(o)).catch(erroPlan);else ls.set('hoaxboard-planner',D.planner);
+  agendar();return o;
+}
+function apagarPlan(id){
+  D.planner=D.planner.filter(p=>p.id!==id);
+  if(ui.modo==='nuvem')refPlan(id).delete().catch(erroPlan);else ls.set('hoaxboard-planner',D.planner);
+  agendar();
+}
+function caiNoDia(p,dia){
+  if(p.nota||!p.dia)return false;if(!p.rep)return p.dia===dia;
+  if(dia<p.dia||(p.ate&&dia>p.ate))return false;const w=parse(dia).getDay();
+  return p.rep==='dia'||(p.rep==='uteis'?w>0&&w<6:w===parse(p.dia).getDay());
+}
+const feitoPlan=(p,dia)=>p.rep?!!(p.feitos||{})[dia]:!!p.ok;
+const doPlanner=dia=>D.planner.filter(p=>caiNoDia(p,dia)).sort((a,b)=>(a.hora||'99').localeCompare(b.hora||'99')||(a.criado||0)-(b.criado||0));
+const sobrasPlan=()=>D.planner.filter(p=>!p.nota&&!p.rep&&!p.ok&&!p.deixado&&p.dia<hoje());
+const demPlan=p=>p.dem?E[p.esp||'hoax'].demandas.find(d=>d.id===p.dem):null;
+// Demandas abertas minhas (ou sem responsável) para o dia, dos dois espaços. Em hoje entram também as atrasadas.
+function demandasDoDia(dia){const h=hoje(),l=[];for(const esp of ['hoax','pessoal'])for(const d of E[esp].demandas)
+  if(aberta(d)&&d.prazo&&(d.prazo===dia||(dia===h&&d.prazo<h))&&(esp==='pessoal'||!(d.resp||[]).length||d.resp.includes(ui.eu?.email)))l.push({esp,d});
+  return l.sort((a,b)=>porPrazo(a.d,b.d))}
+function salvarNota(dia){
+  if(!(dia in ui.notas))return;const texto=ui.notas[dia],a=itemPlan('nota-'+dia);delete ui.notas[dia];
+  if((a?.texto||'')===texto)return;
+  if(texto.trim())salvarPlan({...(a||{}),id:'nota-'+dia,nota:true,dia,texto});else if(a)apagarPlan(a.id);
+}
+const salvarNotas=()=>Object.keys(ui.notas).forEach(salvarNota);
+const ESTRELA='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>';
+function linhaPlan(p,dia){const ok=feitoPlan(p,dia),d=demPlan(p);
+  const cli=d?E[p.esp||'hoax'].clientes.find(c=>c.id===d.cliente)?.nome:'';
+  const sub=[p.hora,p.rep?'↻ '+nomeDe(REP_PLAN,p.rep):'',p.dem?(cli||'Demanda'):''].filter(Boolean).map(esc).join(' · ');
+  return `<div class="pl-item ${ok?'ok':''}"><input type="checkbox" id="pl-${p.id}" ${ok?'checked':''} data-ch="plan" data-id="${p.id}" data-d="${dia}" aria-label="${esc(p.t)}"><button class="txt" data-a="editPlan" data-id="${p.id}" data-d="${dia}"><span class="t">${esc(p.t)}</span>${sub?`<span class="sub">${sub}</span>`:''}</button><button class="est ${p.prio?'on':''}" data-a="prioPlan" data-id="${p.id}" aria-pressed="${!!p.prio}" aria-label="Prioridade" title="Prioridade do dia">${ESTRELA}</button></div>`}
+function telaPlanner(){
+  const dia=diaPlan(),h=hoje(),l=doPlanner(dia),n=l.filter(p=>feitoPlan(p,dia)).length;
+  const seg=addDias(dia,-((parse(dia).getDay()+6)%7)),sobras=dia===h?sobrasPlan():[],dem=demandasDoDia(dia);
+  const semana=Array.from({length:7},(_,i)=>{const x=addDias(seg,i),it=doPlanner(x),f=it.filter(p=>feitoPlan(p,x)).length;
+    return `<button class="${x===dia?'on':''} ${x===h?'hj':''}" data-a="diaPlan" data-d="${x}" ${x===dia?'aria-current="date"':''} aria-label="${esc(dataLonga(x))}${it.length?`, ${f} de ${it.length} feitos`:''}"><small>${['seg','ter','qua','qui','sex','sáb','dom'][i]}</small><b>${parse(x).getDate()}</b><i class="${it.length?'':'nada'}"><em style="width:${pct(f,it.length)}%"></em></i></button>`}).join('');
+  const turno=p=>!p.hora?'Sem horário':p.hora<'12'?'Manhã':p.hora<'18'?'Tarde':'Noite';
+  const grupos=[['Prioridades do dia',l.filter(p=>p.prio)],...['Manhã','Tarde','Noite','Sem horário'].map(t=>[t,l.filter(p=>!p.prio&&turno(p)===t)])].filter(g=>g[1].length);
+  const so=grupos.length===1&&grupos[0][0]==='Sem horário';
+  const nota=ui.notas[dia]??itemPlan('nota-'+dia)?.texto??'';
+  const tit=parse(dia).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace('-feira','');
+  return `<h1 class="page disp">Planner</h1>
+  <div class="monthnav"><button class="icon-btn" data-a="andaPlan" data-n="-7" aria-label="Semana anterior">${I.ant}</button><b style="max-width:none;font-size:clamp(11px,3.2vw,18px)">${esc(tit)}</b><button class="icon-btn" data-a="andaPlan" data-n="7" aria-label="Próxima semana">${I.prox}</button>${dia===h?'':`<button class="btn sm ghost" data-a="diaPlan" data-d="${h}">Hoje</button>`}</div>
+  <div class="pl-sem">${semana}</div>
+  ${sobras.length?`<div class="card" style="margin-bottom:14px"><div class="t">${sobras.length===1?'Ficou 1 item':`Ficaram ${sobras.length} itens`} de dias anteriores</div><div class="sub">${esc(sobras.slice(0,3).map(p=>p.t).join(' · '))}${sobras.length>3?` · +${sobras.length-3}`:''}</div><div class="acts" style="margin-top:10px"><button class="btn sm pri" data-a="trazerPlan">Trazer para hoje</button><button class="btn sm ghost" data-a="deixarPlan">Deixar para lá</button></div></div>`:''}
+  <div class="pl"><div>
+    <form class="pl-novo" data-form="plan"><input class="inp" id="planT" data-plan="t" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="O que você quer fazer ${dia===h?'hoje':'neste dia'}?" aria-label="Novo item" value="${esc(ui.plan.t)}">
+      <input class="inp" type="time" id="planH" data-plan="hora" aria-label="Horário (opcional)" title="Horário (opcional)" value="${esc(ui.plan.hora)}"><select class="sel" id="planR" data-plan="rep" aria-label="Repetir">${opts(REP_PLAN,ui.plan.rep)}</select><button class="btn pri">Adicionar</button></form>
+    ${l.length?`<div class="pl-prog" style="margin-top:14px"><i><em style="width:${pct(n,l.length)}%"></em></i><span>${n===l.length?'Tudo feito!':`${n} de ${l.length} ${l.length===1?'feito':'feitos'}`}</span></div>`:''}
+    ${l.length?grupos.map(([t,it])=>`${so?'':`<h2 class="sec" style="margin-top:18px">${t}</h2>`}<div class="list">${it.map(p=>linhaPlan(p,dia)).join('')}</div>`).join(''):`<div style="margin-top:14px">${vazio(dia<h?'Nada foi anotado neste dia.':'Seu dia está em branco. Escreva o primeiro item ali em cima.')}</div>`}
+  </div><div>
+    <h2 class="sec">${dia===h?'Demandas para hoje':'Demandas do dia'} ${dem.length?`<span class="n">${dem.length}</span>`:''}</h2>
+    <div class="list">${dem.map(({esp,d})=>{const c=E[esp].clientes.find(c=>c.id===d.cliente),tem=l.some(p=>p.dem===d.id);
+      return `<div class="card"><div class="row"><button class="grow" style="all:unset;cursor:pointer;flex:1;min-width:0" data-a="abrirCron" data-id="${d.id}" data-esp="${esp}"><div class="t">${esc(d.titulo||'Sem título')}</div><div class="sub">${c?chip(c.nome):''}${chipPrazo(d)}${esp==='pessoal'?chip('Pessoal'):''}</div></button>${tem?'<span class="muted" style="font-size:12px;flex:none">No checklist</span>':`<button class="btn sm" style="flex:none" data-a="demPlan" data-id="${d.id}" data-esp="${esp}">+ Checklist</button>`}</div></div>`}).join('')||vazio('Nenhuma demanda sua com prazo '+(dia===h?'para hoje.':'neste dia.'))}</div>
+    <h2 class="sec">Anotações do dia</h2>
+    <textarea class="inp pl-nota" id="planN" data-nota="${dia}" rows="${Math.min(14,Math.max(5,nota.split('\n').length+1))}" placeholder="Ideias, recados, lembretes" aria-label="Anotações do dia">${esc(nota)}</textarea>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">Só você vê o seu planner.</p>
+  </div></div>`;
+}
+function formPlan(p,dia){
+  return `${cab('Editar item')}<form data-form="editPlan" data-id="${p.id}">
+  ${fld('O que fazer',`<input name="t" required maxlength="200" value="${esc(p.t)}">`)}
+  <div class="two">${fld(p.rep?'Começa em':'Dia',`<input type="date" name="dia" required value="${esc(p.dia)}">`)}${fld('Horário (opcional)',`<input type="time" name="hora" value="${esc(p.hora||'')}">`)}</div>
+  ${fld('Repetir',`<select name="rep">${opts(REP_PLAN,p.rep||'')}</select>`)}
+  <div class="acts"><button class="btn pri">Salvar</button>${demPlan(p)?`<button type="button" class="btn" data-a="abrirCron" data-id="${p.dem}" data-esp="${p.esp||'hoax'}">Abrir demanda</button>`:''}<span class="sp"></span>${p.rep&&p.dia<dia?`<button type="button" class="btn danger ghost" data-a="pararPlan" data-id="${p.id}" data-d="${dia}">Parar de repetir</button>`:`<button type="button" class="btn danger ghost" data-a="delPlan" data-id="${p.id}">Excluir</button>`}</div></form>`;
+}
 /* ----- Histórico de etapas ----- */
 // etapas: [{s,em,por}] a cada mudança de status; prazos: [{de,para,em,por}] a cada troca de prazo
 const ordemSt=s=>STATUS.findIndex(x=>x.id===s);
@@ -732,7 +867,7 @@ function camposFixo(c){
 }
 
 /* ================= Ícones ================= */
-const I={
+const I={planner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M8.5 13.5l2.5 2.5 4.5-5"/></svg>',
   inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
   demandas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>',
   clientes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>',
@@ -758,8 +893,7 @@ function avatar(email,cls=''){
   return `<span class="av ${cls}" title="${esc(nome)}">${m?.foto?`<img src="${esc(m.foto)}" alt="" referrerpolicy="no-referrer">`:esc(iniciais(nome))}</span>`;
 }
 const avatares=list=>(list||[]).length?`<span class="avs">${list.map(e=>avatar(e,'sm')).join('')}</span>`:'';
-function extrasDem(d){return chipTempo(d)+extrasBase(d)}
-function extrasBase(d){const n=D.comentarios.filter(c=>c.demanda===d.id).length;
+function extrasDem(d){const n=D.comentarios.filter(c=>c.demanda===d.id).length;
   return (d.repete?`<span class="chip" title="${esc(nomeDe(REPETE,d.repete))}">↻</span>`:'')+(n?`<span class="chip" title="Comentários"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg> ${n}</span>`:'')}
 function cartaoDemanda(d){
   const cli=nomeCliente(d.cliente),cor=corCliente(d.cliente);
@@ -782,6 +916,7 @@ function telaInicio(){
   const semCopia=isAdmin()&&ui.modo==='nuvem'&&(diasSemBackup()==null||diasSemBackup()>=7);
   return `<h1 class="page disp">Oi${primeiro?', '+esc(primeiro):''}</h1>
   ${semCopia?`<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="grow" style="flex:1;min-width:180px"><div class="t">Cópia de segurança da semana</div><div class="sub">${diasSemBackup()==null?'Ainda não tem nenhuma cópia.':`A última foi há ${diasSemBackup()} dias.`} Um toque e fica salva no seu Google Drive.</div></div><button class="btn sm pri" data-a="backupDrive">Salvar no Drive</button></div>`:''}
+  ${cronInicio()}
   <div class="grid stats">
     <button class="stat ${atr.length?'bad':''}" data-a="filtroRapido" data-f="atrasadas"><div class="v">${atr.length}</div><div class="l">Atrasadas</div></button>
     <button class="stat hot" data-a="filtroRapido" data-f="semana"><div class="v">${sem.length}</div><div class="l">Vencem em 7 dias</div></button>
@@ -823,7 +958,7 @@ function quadro(lista){
       return `<div class="kc ${cor?'cor':''}" ${cor?`style="--c:${esc(cor)}"`:''} draggable="true" data-drag="${d.id}" data-a="verDemanda" data-id="${d.id}" role="button" tabindex="0">
         <div class="t">${esc(d.titulo||'Sem título')}</div>
         <div class="sub">${chipCliente(d.cliente)}${chipPrazo(d)}${chipPrio(d.prioridade)}${extrasDem(d)}</div>
-        <div class="foot">${avatares(d.resp)||'<span></span>'}${prox?`<span class="fim">${minhaSessao(d)?`<button class="next on" data-a="pararCron" aria-label="Parar cronômetro" title="Parar cronômetro">■</button>`:`<button class="next" data-a="cron" data-id="${d.id}" aria-label="Começar a contar o tempo" title="Começar a contar o tempo">▶</button>`}<button class="next" data-a="avancar" data-id="${d.id}">${esc(prox.nome)} →</button></span>`:''}</div></div>`}).join('')}
+        <div class="foot">${avatares(d.resp)||'<span></span>'}${prox?`<button class="next" data-a="avancar" data-id="${d.id}">${esc(prox.nome)} →</button>`:''}</div></div>`}).join('')}
       ${nota}</section>`}).join('')}</div>`;
 }
 function listaDemandas(lista){
@@ -857,11 +992,10 @@ function balanco(lista){
   const nVoltas=doMes.reduce((t,d)=>t+voltas(d),0);
   // Horas do mês: contam pelo dia em que a pessoa trabalhou, mesmo que a demanda ainda esteja aberta
   const quem=ui.fResp==='eu'?ui.eu?.email:ui.fResp;
-  const ss=lista.flatMap(d=>sessoes(d).map(s=>({...s,d}))).filter(s=>mesDe(iso(new Date(s.ini)))===m&&(!quem||s.por===quem));
+  const ss=registros(ui.esp).filter(s=>(!ui.fCli||s.cliente===ui.fCli)&&mesDe(iso(new Date(s.ini)))===m&&(!quem||s.por===quem));
   const somar=f=>{const n={};for(const s of ss){const k=f(s);n[k]=(n[k]||0)+durSessao(s)}return Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,horas(v)])};
-  const porTipo=[...new Set(doMes.map(d=>d.tipo||'Sem tipo'))].map(t=>[t,media(doMes.filter(d=>(d.tipo||'Sem tipo')===t),tempoTotal)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,horas(v)]);
   const porEtapa=STATUS.slice(0,3).map(s=>[s.nome,media(doMes,d=>(d.etapas||[]).reduce((t,e,i,a)=>t+(e.s===s.id&&a[i+1]?a[i+1].em-e.em:0),0))]).filter(x=>x[1]).map(([k,v])=>[k,v<864e5?horas(v):dias(v/864e5)]);
-  const blocos=[pessoal()?'':bloco('Horas por pessoa',somar(s=>membro(s.por)?.nome||s.por)),bloco('Horas por cliente',somar(s=>nomeCliente(s.d.cliente)||'Sem cliente')),bloco('Média de horas por tipo',porTipo),bloco('Média em cada etapa',porEtapa)].join('');
+  const blocos=[pessoal()?'':bloco('Horas por pessoa',somar(s=>membro(s.por)?.nome||s.por)),bloco('Horas por cliente',somar(s=>nomeCli(s)||'Sem cliente')),bloco('Média em cada etapa',porEtapa)].join('');
   return `<div class="monthnav"><button class="icon-btn" data-a="balMes" data-n="-1" aria-label="Mês anterior">${I.ant}</button><b>${nomeMes(m)}</b><button class="icon-btn" data-a="balMes" data-n="1" aria-label="Próximo mês">${I.prox}</button></div>
   <div class="grid stats">
     <div class="stat hot"><div class="v">${doMes.length}</div><div class="l">${doMes.length===1?'Entrega':'Entregas'} no mês</div></div>
@@ -869,7 +1003,7 @@ function balanco(lista){
     <div class="stat"><div class="v">${comPrazo.length?Math.round(noPrazo/comPrazo.length*100)+'%':'–'}</div><div class="l">No prazo</div></div>
     <div class="stat ${comPrazo.length-noPrazo?'bad':''}"><div class="v">${comPrazo.length-noPrazo}</div><div class="l">Com atraso</div></div>
     <div class="stat hot"><div class="v">${ss.length?horas(ss.reduce((t,s)=>t+durSessao(s),0)):'–'}</div><div class="l">Horas trabalhadas</div></div>
-    <div class="stat"><div class="v">${media(doMes,tempoTotal)?horas(media(doMes,tempoTotal)):'–'}</div><div class="l">Média de horas por entrega</div></div>
+    <div class="stat"><div class="v">${ss.length?horas(ss.reduce((t,s)=>t+durSessao(s),0)/new Set(ss.map(s=>s.por+iso(new Date(s.ini)))).size):'–'}</div><div class="l">Média por dia de trabalho</div></div>
     <div class="stat"><div class="v">${ate.length?dias(ate.reduce((a,b)=>a+b,0)/ate.length):'–'}</div><div class="l">Da criação à entrega</div></div>
     <div class="stat"><div class="v">${doMes.some(d=>d.etapas)?nVoltas:'–'}</div><div class="l">${nVoltas===1?'Volta':'Voltas'} para ajuste</div></div>
   </div>
@@ -976,7 +1110,7 @@ function telaMais(){
   <h2 class="sec">Aparelho</h2>
   <div class="list">
     <button class="card" data-a="tema"><div class="t">Tema ${document.documentElement.dataset.theme==='light'?'claro':'escuro'}</div><div class="sub">Toque para trocar</div></button>
-    ${adm?`<div class="card"><div class="t">Cópia de segurança</div><div class="sub">${diasSemBackup()==null?'Nenhuma cópia feita neste aparelho ainda.':diasSemBackup()===0?'Última cópia: hoje.':`Última cópia: há ${diasSemBackup()} ${diasSemBackup()===1?'dia':'dias'}.`} Inclui a Hoax, o seu Pessoal e a sua parte nas entradas.</div>
+    ${adm?`<div class="card"><div class="t">Cópia de segurança</div><div class="sub">${diasSemBackup()==null?'Nenhuma cópia feita neste aparelho ainda.':diasSemBackup()===0?'Última cópia: hoje.':`Última cópia: há ${diasSemBackup()} ${diasSemBackup()===1?'dia':'dias'}.`} Inclui a Hoax, o seu Pessoal, o seu Planner e a sua parte nas entradas.</div>
       <div class="acts" style="margin-top:10px">${ui.modo==='nuvem'?`<button class="btn sm pri" data-a="backupDrive">Salvar no Google Drive</button>`:''}<button class="btn sm" data-a="backup">Baixar arquivo</button></div></div>`:''}
     ${ui.modo==='nuvem'?`<button class="card" data-a="sair"><div class="t">Sair</div><div class="sub">${esc(ui.eu?.email||'')}</div></button>`:''}
   </div>
@@ -984,7 +1118,7 @@ function telaMais(){
 }
 
 /* ================= Render ================= */
-const TABS=[['inicio','Início'],['demandas','Demandas'],['clientes','Clientes'],['financeiro','Financeiro'],['produtividade','Produtividade'],['mais','Mais']];
+const TABS=[['inicio','Início'],['planner','Planner'],['demandas','Demandas'],['clientes','Clientes'],['financeiro','Financeiro'],['produtividade','Produtividade'],['mais','Mais']];
 let agendado=false;
 function agendar(){if(agendado)return;agendado=true;requestAnimationFrame(()=>{agendado=false;render();atualizarFolha();verFixos()})}
 function render(){
@@ -993,7 +1127,7 @@ function render(){
   if(!ui.pronto||ui.precisaLogin||ui.semAcesso){app.innerHTML='';return}
   const tabs=TABS.filter(([k])=>k!=='financeiro'||isAdmin()||pessoal());
   if(!tabs.find(t=>t[0]===ui.tab))ui.tab='inicio';
-  const tela={inicio:telaInicio,demandas:telaDemandas,clientes:telaClientes,financeiro:telaFinanceiro,produtividade:telaProdutividade,mais:telaMais}[ui.tab]();
+  const tela={inicio:telaInicio,planner:telaPlanner,demandas:telaDemandas,clientes:telaClientes,financeiro:telaFinanceiro,produtividade:telaProdutividade,mais:telaMais}[ui.tab]();
   document.documentElement.dataset.esp=ui.esp;
   const foco=document.activeElement,fid=foco&&foco.id,pos=fid&&foco.selectionStart;
   const scroll=[...document.querySelectorAll('.board')].map(b=>b.scrollLeft);const navX=document.querySelector('nav.tabs')?.scrollLeft||0;
@@ -1004,7 +1138,7 @@ function render(){
   ${pessoal()?`<div class="banner pes">Espaço pessoal: seus freelas. Só você vê o que está aqui.</div>`:''}
   ${ui.modo==='local'?`<div class="banner">Modo teste: os dados ficam só neste aparelho até o Firebase ser configurado.</div>`:''}
   <main>${tela}</main>
-  ${['inicio','demandas','clientes','financeiro'].includes(ui.tab)?`<button class="fab" data-a="fab" aria-label="Adicionar" title="Adicionar (atalho: N)">+</button>`:''}${barraCron()}`;
+  ${['inicio','demandas','clientes','financeiro'].includes(ui.tab)?`<button class="fab" data-a="fab" aria-label="Adicionar" title="Adicionar (atalho: N)">+</button>`:''}${ui.tab==='inicio'?'':barraCron()}`;
   document.querySelectorAll('.board').forEach((b,i)=>b.scrollLeft=scroll[i]||0);const nv=document.querySelector('nav.tabs');if(nv){nv.scrollLeft=navX;const on=nv.querySelector('.on');if(on&&(on.offsetLeft<nv.scrollLeft||on.offsetLeft+on.offsetWidth>nv.scrollLeft+nv.clientWidth))on.scrollIntoView({inline:'center',block:'nearest'})}
   if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
 }
@@ -1043,6 +1177,7 @@ function atualizarFolha(){
   const s=ui.sheet;if(!s)return;
   const el=$('#sheet .sheet');const top=el?el.scrollTop:0;
   if(s.tipo==='demanda'){if(!demanda(s.id))return fecharFolha();el.innerHTML=htmlDemanda(demanda(s.id))}
+  else if(s.tipo==='tempos')el.innerHTML=htmlTempos();
   else if(s.tipo==='cliente'){if(!cliente(s.id))return fecharFolha();el.innerHTML=htmlCliente(cliente(s.id))}
   else return;
   el.scrollTop=top;
@@ -1063,7 +1198,6 @@ function htmlDemanda(d){
     ${d.entregueEm?`<dt>Entregue</dt><dd>${dataLonga(d.entregueEm)}</dd>`:''}
     ${d.repete?`<dt>Repete</dt><dd>${esc(nomeDe(REPETE,d.repete))}</dd>`:''}
   </dl>
-  ${htmlTempo(d)}
   ${d.briefing?`<h2 class="sec">Briefing</h2><div class="box">${esc(d.briefing)}</div>`:''}
   <h2 class="sec">Checklist ${chk.length?`<span class="n">${feitos}/${chk.length}</span>`:''}</h2>
   <div>${chk.map((c,i)=>`<div class="check ${c.ok?'ok':''}"><input type="checkbox" ${c.ok?'checked':''} data-ch="chk" data-id="${d.id}" data-i="${i}"><span>${esc(c.t)}</span><button class="del" data-a="delChk" data-id="${d.id}" data-i="${i}" aria-label="Remover">×</button></div>`).join('')}</div>
@@ -1340,7 +1474,7 @@ function redesenharPerfil(){if(ui.sheet?.tipo==='perfil')$('#sheet .sheet').inne
 
 // ----- Cópia de segurança -----
 // Tudo o que a pessoa enxerga: a Hoax, o espaço pessoal dela e a parte dela nas entradas (sem as imagens grandes).
-function dadosBackup(){return JSON.stringify({exportado:new Date().toISOString(),por:ui.eu?.email,hoax:E.hoax,membros:D.membros.map(({push,...m})=>m),listas:D.listas,pessoal:E.pessoal,minhaParte:D.minhas},null,1)}
+function dadosBackup(){return JSON.stringify({exportado:new Date().toISOString(),por:ui.eu?.email,hoax:E.hoax,membros:D.membros.map(({push,...m})=>m),listas:D.listas,pessoal:E.pessoal,minhaParte:D.minhas,planner:D.planner},null,1)}
 const diasSemBackup=()=>{const t=ls.get('hb-backup',0);return t?Math.floor((Date.now()-t)/864e5):null};
 // Salva no Google Drive da pessoa, na pasta "HOAX BOARD - cópias de segurança" (o app só enxerga os arquivos que ele mesmo criou)
 async function backupDrive(){
@@ -1512,7 +1646,7 @@ async function importarCSVs(files){
 const A={
   esp:x=>{if(ui.esp===x.v)return;ui.esp=x.v;ls.set('hb-esp',x.v);fecharFolha();ui.fCli='';ui.fResp='';ui.busca='';ui.cliBusca='';window.scrollTo(0,0);render();toast(x.v==='pessoal'?'Espaço pessoal: só você vê.':'Espaço Hoax')},
   tab:x=>{ui.tab=x.t;ls.set('hb-tab',ui.tab);window.scrollTo(0,0);render()},
-  fab:()=>{if(ui.tab==='clientes')A.novoCliente();else if(ui.tab==='financeiro')A.novoLanc({});else A.novaDemanda({})},
+  fab:()=>{if(ui.tab==='planner')$('#planT')?.focus();else if(ui.tab==='clientes')A.novoCliente();else if(ui.tab==='financeiro')A.novoLanc({});else A.novaDemanda({})},
   filtroRapido:x=>{ui.tab='demandas';ui.demView='lista';ui.busca='';ui.fCli='';ui.fResp=x.f==='minhas'?'eu':'';ls.set('hb-tab','demandas');render();
     if(x.f==='revisao'){ui.demView='quadro';render()}},
   demView:x=>{ui.demView=x.v;ls.set('hb-dem',x.v);render()},
@@ -1535,17 +1669,25 @@ const A={
     for(const c of D.comentarios.filter(c=>c.demanda===x.id))await apagar('comentarios',c.id);
     await apagar('demandas',x.id);fecharFolha();toast('Demanda excluída.')},
   avancar:async x=>{const d=demanda(x.id);const i=STATUS.findIndex(s=>s.id===d.status);if(STATUS[i+1])await mudarStatus(d.id,STATUS[i+1].id)},
-  // Um cronômetro por pessoa: começar em uma demanda para o que estiver ligado em outra
-  cron:async x=>{const d=demanda(x.id);if(!d||!aberta(d)||minhaSessao(d))return;const antes=pararMeus();
-    gravarSessao(ui.esp,d.id,novoId(),{por:ui.eu.email,ini:Date.now()});
-    if(d.status==='afazer')await mudarStatus(d.id,'andamento');else toast(antes.length?`Parei "${antes[0].d.titulo}" e comecei "${d.titulo}".`:'Cronômetro ligado.')},
+  cron:()=>{if(rodando().length)return;const cli=clientesDe(ui.esp).some(c=>c.id===ui.cronCli)?ui.cronCli:'';
+    gravarTempo({esp:ui.esp,sid:novoId(),por:ui.eu.email,ini:Date.now()},{cliente:cli});toast('Cronômetro ligado.')},
+  verTempos:()=>abrirFolha(htmlTempos(),{tipo:'tempos'}),
   editRotina:()=>abrirFolha(formRotina()),
+  diaPlan:x=>{ui.planDia=x.d===hoje()?'':x.d;render()},
+  andaPlan:x=>A.diaPlan({d:addDias(diaPlan(),+x.n)}),
+  editPlan:x=>{const p=itemPlan(x.id);if(p)abrirFolha(formPlan(p,x.d))},
+  prioPlan:x=>{const p=itemPlan(x.id);if(p)salvarPlan({...p,prio:!p.prio})},
+  demPlan:x=>{const d=E[x.esp].demandas.find(d=>d.id===x.id);if(d)salvarPlan({t:d.titulo||'Sem título',dia:diaPlan(),hora:'',rep:'',dem:d.id,esp:x.esp})},
+  trazerPlan:()=>{const l=sobrasPlan();for(const p of l)salvarPlan({...p,dia:hoje()});toast(l.length===1?'1 item veio para hoje.':l.length+' itens vieram para hoje.')},
+  deixarPlan:()=>{for(const p of sobrasPlan())salvarPlan({...p,deixado:true})},
+  delPlan:x=>{const p=itemPlan(x.id);if(!p||!confirm(`Excluir "${p.t}"?`))return;apagarPlan(p.id);fecharFolha()},
+  pararPlan:x=>{const p=itemPlan(x.id);if(!p||!confirm(`Parar de repetir "${p.t}"? Ele sai deste dia em diante e continua nos dias anteriores.`))return;salvarPlan({...p,ate:addDias(x.d,-1)});fecharFolha()},
   outraDica:()=>{ui.dica=(ui.dica||0)+1;render()},
-  pararCron:()=>{const l=pararMeus();if(l.length)toast(horas(durSessao(l[0].s))+' em "'+l[0].d.titulo+'".')},
+  pararCron:()=>{const l=pararMeus();if(l.length)toast(horas(durSessao(l[0]))+' de trabalho registrados.')},
   abrirCron:x=>{if(ui.esp!==x.esp)A.esp({v:x.esp});A.verDemanda({id:x.id})},
-  ajTempo:x=>{const s=demanda(x.id)?.tempos?.[x.sid];if(!s)return;const v=prompt('Qual foi o tempo certo? Ex.: 45min ou 1h30',horas(durSessao(s)));if(v==null)return;
-    const ms=lerTempo(v);if(!ms||ms>864e5)return toast('Escreva o tempo assim: 45min ou 1h30.');gravarSessao(ui.esp,x.id,x.sid,{...s,fim:s.ini+ms})},
-  delTempo:x=>{if(confirm('Apagar este tempo?'))gravarSessao(ui.esp,x.id,x.sid,null)},
+  ajTempo:x=>{const s=registros('hoax','pessoal').find(s=>s.sid===x.sid);if(!s)return;const v=prompt('Qual foi o tempo certo? Ex.: 45min ou 1h30',horas(durSessao(s)));if(v==null)return;
+    const ms=lerTempo(v);if(!ms||ms>864e5)return toast('Escreva o tempo assim: 45min ou 1h30.');gravarTempo(s,{fim:s.ini+ms})},
+  delTempo:x=>{const s=registros('hoax','pessoal').find(s=>s.sid===x.sid);if(s&&confirm('Apagar este tempo?'))gravarTempo(s,null)},
   delComent:async x=>{if(!confirm('Apagar este comentário?'))return;await apagar('comentarios',x.id)},
   delChk:async x=>{const d=demanda(x.id);const c=[...(d.checklist||[])];c.splice(+x.i,1);await salvar('demandas',{...d,checklist:c})},
   addLink:async x=>{const url=prompt('Cole o link (Drive, Figma, WeTransfer, referência...)');if(!url)return;
@@ -1611,20 +1753,28 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(ui.intro&&e.key==='Enter'&&ui.ctaEstado==='entrar'){e.preventDefault();sairIntro();return}
   if(e.key==='Escape'&&ui.sheet)fecharFolha();
-  // Atalhos no computador: N cria, / busca, 1 a 6 trocam de aba
+  // Atalhos no computador: N cria, / busca, 1 a 7 trocam de aba
   const digitando=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable;
   if(!digitando&&!ui.sheet&&!ui.intro&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&ui.eu){
     if(e.key==='n'||e.key==='N'){e.preventDefault();A.fab()}
     else if(e.key==='/'){const b=$('#busca')||$('#cliBusca');if(b){e.preventDefault();b.focus()}}
-    else if(/^[1-6]$/.test(e.key)){const t=[...document.querySelectorAll('nav.tabs button')][+e.key-1];if(t){e.preventDefault();t.click()}}
+    else if(/^[1-7]$/.test(e.key)){const t=[...document.querySelectorAll('nav.tabs button')][+e.key-1];if(t){e.preventDefault();t.click()}}
   }
   if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('kc')){e.preventDefault();A.verDemanda(e.target.dataset)}
 });
 for(const ev of ['click','mouseover'])document.addEventListener(ev,e=>{const h=e.target.closest?.('[data-hora]');if(h)h.closest('.box').querySelector('.hor-dica').textContent=h.dataset.hora});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.plan)ui.plan[t.dataset.plan]=t.value;
+  else if(t.dataset.nota){ui.notas[t.dataset.nota]=t.value;clearTimeout(ui.notaT);ui.notaT=setTimeout(salvarNotas,900)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')salvarNotas();else if(ui.tab==='planner'&&ui.eu&&!ui.sheet)render()});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){ui[k]=e.target.value;render()}});
 document.addEventListener('change',async e=>{
   const t=e.target;
-  if(t.dataset.ch==='fCli'||t.dataset.ch==='fResp'){ui[t.dataset.ch]=t.value;render();return}
+  if(t.dataset.ch==='cronCli'){ui.cronCli=t.value;const s=rodando()[0];if(s)gravarTempo(s,{cliente:t.value});else render();return}
+  if(['fCli','fResp'].includes(t.dataset.ch)){ui[t.dataset.ch]=t.value;render();return}
+  if(t.dataset.ch==='plan'){const p=itemPlan(t.dataset.id),dia=t.dataset.d;if(!p)return;
+    if(p.rep){const f={...(p.feitos||{})};if(t.checked)f[dia]=true;else delete f[dia];salvarPlan({...p,feitos:f})}else salvarPlan({...p,ok:t.checked});return}
   if(t.dataset.ch==='pushPref'){try{await minhaFicha().update({['push.prefs.'+t.dataset.k]:t.checked})}catch(err){toast('Não foi possível salvar.')}return}
   if(t.dataset.ch==='resValores'){ui.resValores=t.checked;$('#sheet .sheet').innerHTML=htmlResumo(cliente(t.dataset.id));return}
   if(t.dataset.ch==='statusDem'){await mudarStatus(t.dataset.id,t.value);return}
@@ -1650,9 +1800,15 @@ document.addEventListener('submit',async e=>{
       await salvar('ideias',{...(antiga||{cliente:f.dataset.cli,usada:false}),texto,formato:fd.get('formato')||'',link});
       ui.editIdeia='';atualizarFolha();toast(antiga?'Ideia atualizada.':'Ideia guardada.')}}
     else if(k==='coment'){const t=String(new FormData(f).get('t')).trim();if(t){await salvar('comentarios',{demanda:f.dataset.id,texto:t});const ta=$('#sheet textarea[name=t]');if(ta)ta.value=''}}
+    else if(k==='plan'){const t=ui.plan.t.trim();if(!t)$('#planT').focus();else{salvarPlan({t,dia:diaPlan(),hora:ui.plan.hora,rep:ui.plan.rep});ui.plan=planVazio();$('#planT').value='';$('#planT').focus()}}
+    else if(k==='editPlan'){const fd=new FormData(f),p=itemPlan(f.dataset.id),t=fd.get('t').trim(),rep=fd.get('rep');
+      if(p&&t){const n={...p,t,dia:fd.get('dia'),hora:fd.get('hora'),rep};
+        // Trocar entre "só neste dia" e repetido leva junto o que já estava riscado
+        if(rep&&!p.rep){n.feitos=p.ok?{[p.dia]:true}:{};delete n.ok}else if(!rep&&p.rep){n.ok=!!(p.feitos||{})[n.dia];delete n.feitos;delete n.ate}
+        salvarPlan(n);fecharFolha()}}
     else if(k==='rotina'){const fd=new FormData(f),v={de:+fd.get('de'),ate:+fd.get('ate')};if(v.de>=v.ate)toast('O fim precisa ser depois do começo.');else{await salvarRotina(v);fecharFolha();render();toast('Horário salvo.')}}
     else if(k==='tempo'){const ms=lerTempo(new FormData(f).get('t'));if(!ms||ms>864e5)toast('Escreva o tempo assim: 45min ou 1h30.');
-      else{const n=Date.now();f.reset();gravarSessao(ui.esp,f.dataset.id,novoId(),{por:ui.eu.email,ini:n,fim:n+ms,manual:true});toast(horas(ms)+' somados.')}}
+      else{const n=Date.now(),cli=new FormData(f).get('cli')||'';f.reset();gravarTempo({esp:ui.esp,sid:novoId(),por:ui.eu.email,ini:n},{fim:n+ms,manual:true,cliente:cli});toast(horas(ms)+' somados.')}}
     else if(k==='addChk'){const t=new FormData(f).get('t').trim();if(t){const d=demanda(f.dataset.id);await salvar('demandas',{...d,checklist:[...(d.checklist||[]),{t,ok:false}]})}}
     else if(k==='membro'){const fd=new FormData(f);const email=String(fd.get('email')).trim().toLowerCase();const antigo=membro(email);
       await salvar('membros',{...(antigo||{}),id:email,email,nome:fd.get('nome').trim()||email.split('@')[0],papel:fd.get('papel')});fecharFolha();toast('Pronto. '+email+' já pode entrar.')}
@@ -1709,7 +1865,7 @@ async function conectarFirebase(){
   fb.auth.getRedirectResult().catch(e=>toast('Não foi possível entrar ('+e.code+').'));
   fb.auth.onAuthStateChanged(async u=>{
     pararDeOuvir();ui.semAcesso=null;
-    if(!u){if(!ui.intro)montarIntro();ui.eu=null;ui.precisaLogin=true;ui.pronto=true;for(const k of ['hoax','pessoal'])for(const c of ESPACOS)E[k][c]=[];D.membros=[];D.minhas={};render();return}
+    if(!u){if(!ui.intro)montarIntro();ui.eu=null;ui.precisaLogin=true;ui.pronto=true;for(const k of ['hoax','pessoal'])for(const c of ESPACOS)E[k][c]=[];D.membros=[];D.minhas={};D.planner=[];ui.plan=planVazio();ui.notas={};render();return}
     ui.precisaLogin=false;
     const email=(u.email||'').toLowerCase();const dono=email===String(window.HOAX_DONO||'').toLowerCase();
     const ref=fs.collection('membros').doc(email);let m=null;
@@ -1726,12 +1882,13 @@ async function conectarFirebase(){
 }
 function ouvir(){
   const cols=['clientes','demandas','anexos','comentarios','ideias','membros'];if(isAdmin())cols.push('lancamentos');
-  for(const c of cols)fb.subs.push(fb.fs.collection(c).onSnapshot(s=>{const v=s.docs.map(d=>({...d.data(),id:d.id}));ui.carregado['hoax/'+c]=true;if(c==='membros')D.membros=v;else E.hoax[c]=v;
+  for(const c of cols)fb.subs.push(fb.fs.collection(c).onSnapshot(s=>{const v=s.docs.map(d=>({...d.data(),id:d.id}));ui.carregado['hoax/'+c]=true;if(c==='membros')D.membros=v;else if(c==='comentarios'){E.hoax.comentarios=v.filter(x=>x.tipo!=='tempo');E.hoax.tempos=v.filter(x=>x.tipo==='tempo')}else E.hoax[c]=v;
     if(c==='membros'){const eu=D.membros.find(x=>x.id===ui.eu?.email);if(!eu&&ui.eu&&String(window.HOAX_DONO||'').toLowerCase()!==ui.eu.email){ui.semAcesso=ui.eu.email;pararDeOuvir()}else if(eu)ui.eu={...ui.eu,nome:eu.nome,papel:String(window.HOAX_DONO||'').toLowerCase()===ui.eu.email?'admin':eu.papel}}
     agendar()},e=>console.warn(c,e.code)));
   const meu=fb.fs.collection('pessoal').doc(ui.eu.email);
   for(const c of ESPACOS)fb.subs.push(meu.collection(c).onSnapshot(s=>{ui.carregado['pessoal/'+c]=true;E.pessoal[c]=s.docs.map(d=>({...d.data(),id:d.id}));agendar()},e=>console.warn('pessoal/'+c,e.code)));
   fb.subs.push(fb.fs.collection('pessoal').doc(ui.eu.email).collection('partes').onSnapshot(s=>{D.minhas={};s.docs.forEach(d=>D.minhas[d.id]=d.data().valor);agendar()},e=>console.warn('pessoal',e.code)));
+  fb.subs.push(meu.collection('planner').onSnapshot(s=>{D.planner=s.docs.map(d=>({...d.data(),id:d.id}));agendar()},e=>console.warn('planner',e.code)));
   fb.subs.push(meu.collection('ajustes').doc('rotina').onSnapshot(s=>{if(s.exists){ui.rotina=s.data();ls.set('hb-rotina',ui.rotina)}agendar()},()=>{}));
   fb.subs.push(fb.fs.collection('config').doc('listas').onSnapshot(s=>{if(s.exists)D.listas={...LISTAS,...s.data()};agendar()},()=>{}));
 }
