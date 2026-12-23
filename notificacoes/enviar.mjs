@@ -62,11 +62,40 @@ const textoReceber = itens => {
 };
 const nomeDe = email => primeiro(membros.find(m => m.id === email)?.nome || email);
 
+// Dias sem mexer. Em revisão conta desde que entrou na etapa (é o cliente que está demorando);
+// em andamento, qualquer edição ou tempo de cronômetro zera a conta.
+const DIAS_PARADA = 3;
+function diasParada(d) {
+  const etapa = (d.etapas || []).at(-1)?.em || 0;
+  if (d.status === 'revisao') return Math.floor((agora - (etapa || d.atualizado || agora)) / 864e5);
+  const tempos = Object.values(d.tempos || {});
+  if (tempos.some(t => !t.fim)) return 0;
+  const ult = Math.max(etapa, d.atualizado || 0, ...tempos.map(t => t.fim));
+  return ult ? Math.floor((agora - ult) / 864e5) : 0;
+}
+const FRASES = [
+  'Uma demanda de cada vez e o board vai esvaziando.',
+  'Feito e entregue vale mais que perfeito e parado.',
+  'Comece pela mais chata. O resto do dia fica leve.',
+  'Um passo de cada vez também chega lá. Qual é o próximo?',
+  'Você já resolveu coisas mais difíceis do que a de hoje.',
+  'Comece pelos primeiros cinco minutos. O resto vem mais fácil.',
+  'Descansar também faz parte do processo criativo.',
+  'Olhe o que você já entregou neste mês. Tem muita coisa boa aí.',
+  'Seu trabalho faz a marca de alguém crescer. Capriche e siga.',
+  'Pouco todo dia vale mais do que tudo em uma madrugada.',
+  'Travou? Levante, beba água e volte com outro olhar.',
+  'O dia ainda tem tempo para uma boa entrega.',
+  'Encerrar na hora certa hoje é começar bem amanhã.',
+  'Ideia boa aparece trabalhando. Abra o arquivo e comece.',
+  'Escolha a tarefa que mais alivia o resto e vá nela.',
+];
+
 let enviadas = 0;
 for (const m of comPush) {
   const email = m.id, L = local(m.push.tz);
   if (L.hora < 7 || L.hora >= 22) continue; // não incomoda de madrugada
-  const prefs = { prazos: true, financeiro: true, equipe: true, ...(m.push.prefs || {}) };
+  const prefs = { prazos: true, financeiro: true, equipe: true, paradas: true, frase: true, ...(m.push.prefs || {}) };
   const ref = db.collection('sistema').doc('notif_' + email);
   const s = (await ref.get()).data() || {};
   if (!s.visto) s.visto = agora; // primeira vez: não manda o histórico antigo
@@ -95,17 +124,24 @@ for (const m of comPush) {
     // 2a. "Hoje é dia de receber de tal cliente" (Hoax e Pessoal, cada um com seus clientes).
     const rec = [...receberHoje(lancamentos, clientes, L.dia), ...receberHoje(meus, meusCli, L.dia)];
     if (rec.length) msgs.push({ body: textoReceber(rec), tag: 'receber' });
-    // 2b. O resto: contas a pagar hoje e tudo o que venceu e não foi pago.
-    const pend = [...lancamentos, ...meus].filter(l => l.status === 'pendente' && l.vencimento && l.vencimento <= L.dia && !(l.tipo === 'entrada' && l.vencimento === L.dia));
+    // 2b. Pagamento atrasado: quem está devendo, quanto e há quantos dias.
+    const devendo = [...lancamentos.map(l => ({ l, clis: clientes })), ...meus.map(l => ({ l, clis: meusCli }))]
+      .filter(({ l }) => l.tipo === 'entrada' && l.status === 'pendente' && l.vencimento && l.vencimento < L.dia)
+      .sort((a, b) => a.l.vencimento.localeCompare(b.l.vencimento));
+    if (devendo.length) {
+      const um = ({ l, clis }) => { const n = Math.round((Date.parse(L.dia) - Date.parse(l.vencimento)) / 864e5);
+        return `${clis.find(c => c.id === l.cliente)?.nome || l.descricao || 'um cliente'}, ${brl(l.valor)}, há ${n} ${n === 1 ? 'dia' : 'dias'}`; };
+      msgs.push({ body: `Pagamento atrasado: ${devendo.slice(0, 3).map(um).join('; ')}${devendo.length > 3 ? ` e mais ${devendo.length - 3}` : ''}.`, tag: 'atrasado' });
+    }
+    // 2c. Contas a pagar: as de hoje e as vencidas.
+    const pend = [...lancamentos, ...meus].filter(l => l.status === 'pendente' && l.vencimento && l.vencimento <= L.dia && l.tipo !== 'entrada');
     const vencidos = pend.filter(l => l.vencimento < L.dia), hoje = pend.filter(l => l.vencimento === L.dia);
-    const receber = pend.filter(l => l.tipo === 'entrada').reduce((a, l) => a + Number(l.valor || 0), 0);
-    const pagar = pend.filter(l => l.tipo !== 'entrada').reduce((a, l) => a + Number(l.valor || 0), 0);
+    const pagar = pend.reduce((a, l) => a + Number(l.valor || 0), 0);
     if (pend.length) {
       const t = [];
       if (hoje.length) t.push(`${hoje.length === 1 ? '1 conta vence' : hoje.length + ' contas vencem'} hoje`);
       if (vencidos.length) t.push(`${vencidos.length === 1 ? '1 vencido' : vencidos.length + ' vencidos'}`);
-      const v = [receber ? `${brl(receber)} a receber` : '', pagar ? `${brl(pagar)} a pagar` : ''].filter(Boolean).join(' e ');
-      msgs.push({ body: `${t.join(' e ')}: ${v}.`, tag: 'financeiro' });
+      msgs.push({ body: `${t.join(' e ')}: ${brl(pagar)} a pagar.`, tag: 'financeiro' });
     }
   }
 
@@ -123,8 +159,28 @@ for (const m of comPush) {
   }
   s.visto = agora;
 
+  // 4. Demanda parada (a partir das 10h, uma vez por dia). Avisa com 3 dias parada e repete a cada 3, para não cansar.
+  if (prefs.paradas && s.diaPar !== L.dia && L.hora >= 10) {
+    s.diaPar = L.dia;
+    const meus = await docs(db.collection('pessoal').doc(email).collection('demandas'));
+    const par = [...demandas.filter(d => !(d.resp || []).length || (d.resp || []).includes(email)), ...meus]
+      .filter(d => d.status === 'andamento' || d.status === 'revisao').map(d => ({ d, n: diasParada(d) }))
+      .filter(x => x.n >= DIAS_PARADA && x.n % DIAS_PARADA === 0).sort((a, b) => b.n - a.n);
+    if (par.length === 1) {
+      const { d, n } = par[0];
+      msgs.push({ body: `"${d.titulo}" está ${d.status === 'revisao' ? 'em revisão' : 'parada'} há ${n} dias. ${d.status === 'revisao' ? 'Vale lembrar o cliente.' : 'O que falta para andar?'}`, tag: 'paradas' });
+    } else if (par.length) msgs.push({ body: `${par.length} demandas paradas: ${lista(par.map(x => ({ titulo: `${x.d.titulo} (${x.n} dias)` })))}.`, tag: 'paradas' });
+  }
+
+  // 5. Frase de motivação (a partir das 8h, uma vez por dia).
+  if (prefs.frase && s.diaFrase !== L.dia && L.hora >= 8) {
+    s.diaFrase = L.dia;
+    const oi = L.hora < 12 && !msgs.some(x => x.tag === 'prazos') ? 'Bom dia! ' : '';
+    msgs.push({ body: oi + FRASES[Math.floor(Date.parse(L.dia) / 864e5) % FRASES.length], tag: 'frase' });
+  }
+
   let tokens = m.push.tokens;
-  for (const msg of msgs.slice(0, 3)) {
+  for (const msg of msgs.slice(0, 7)) {
     const r = await admin.messaging().sendEachForMulticast({
       tokens,
       data: { title: 'HOAX BOARD', body: msg.body, tag: msg.tag, url: './' },
