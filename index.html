@@ -537,7 +537,12 @@ const aberta=d=>d.status!=='entregue';
 const DIAS_ENTREGUE=7;
 const diaSalvo=d=>d.atualizado?iso(new Date(d.atualizado)):'';
 const arquivada=d=>{if(aberta(d))return false;const dia=d.entregueEm||diaSalvo(d);return !!dia&&dia<addDias(hoje(),-DIAS_ENTREGUE)};
-const diaEntrega=d=>d.entregueEm||d.prazo||diaSalvo(d);
+// Na Produtividade, "Em revisão" já conta como entregue: a arte está pronta e só falta o ok do cliente.
+// Vale o dia em que foi para revisão pela primeira vez, então a demora do cliente não vira atraso nem muda a entrega de mês.
+const pronta=d=>!aberta(d)||d.status==='revisao';
+const diaRevisao=d=>{const e=(d.etapas||[]).find(x=>x.s==='revisao');return e?iso(new Date(e.em)):''};
+const prontaEm=d=>diaRevisao(d)||d.entregueEm||'';
+const diaPronta=d=>prontaEm(d)||d.prazo||diaSalvo(d);
 const atrasada=d=>aberta(d)&&d.prazo&&d.prazo<hoje();
 const doDia=d=>aberta(d)&&d.prazo===hoje();
 const daSemana=d=>aberta(d)&&d.prazo&&d.prazo>=hoje()&&d.prazo<=addDias(hoje(),7);
@@ -666,10 +671,10 @@ function dicas(){
   else if(madr)l.push(`Você trabalhou em ${madr} ${madr===1?'madrugada':'madrugadas'} nos últimos 7 dias. Que tal encerrar meia hora mais cedo hoje?`);
   else if(dias>=3)l.push(`${dias} dias de trabalho nesta semana e nenhuma madrugada. Continue assim!`);
   const and=ab.filter(d=>d.status==='andamento').length;if(and>=4)l.push(`Você está com ${and} demandas em andamento. Termine uma antes de abrir outra.`);
-  const atr=ab.filter(atrasada).sort(porPrazo);if(atr.length)l.push(`Comece por "${atr[0].titulo}", que é a mais atrasada. Resolver essa já alivia o resto.`);
+  const atr=ab.filter(d=>atrasada(d)&&!pronta(d)).sort(porPrazo);if(atr.length)l.push(`Comece por "${atr[0].titulo}", que é a mais atrasada. Resolver essa já alivia o resto.`);
   const par=ab.filter(d=>d.status==='revisao').map(d=>({d,n:Math.floor((Date.now()-((d.etapas||[]).at(-1)?.em||Date.now()))/864e5)})).filter(x=>x.n>=3).sort((a,b)=>b.n-a.n)[0];
   if(par)l.push(`"${par.d.titulo}" está em revisão há ${par.n} dias. Vale mandar um lembrete para o cliente.`);
-  const ent=D.demandas.filter(d=>!aberta(d)&&d.entregueEm>addDias(h,-7)&&(pessoal()||(d.resp||[]).includes(ui.eu?.email))).length;
+  const ent=D.demandas.filter(d=>pronta(d)&&prontaEm(d)>addDias(h,-7)&&(pessoal()||(d.resp||[]).includes(ui.eu?.email))).length;
   if(ent>=3)l.push(`Você entregou ${ent} demandas nos últimos 7 dias. Bom ritmo!`);
   const k=Math.floor(parse(h)/864e5)%DICAS.length;return [...l,...DICAS.slice(k),...DICAS.slice(0,k)];
 }
@@ -971,7 +976,7 @@ function listaDemandas(lista){
   if(!ab.length)html=vazio('Nenhuma demanda aberta com esses filtros.')+html;
   return html;
 }
-// Balanço de produtividade: tudo o que foi entregue no mês, inclusive o que já saiu do quadro
+// Balanço de produtividade: tudo o que ficou pronto no mês (em revisão ou entregue), inclusive o que já saiu do quadro
 function telaProdutividade(){
   const cl=[...D.clientes].sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>({id:c.id,nome:c.nome}));
   const rs=[{id:'eu',nome:'Só eu'},...D.membros.map(m=>({id:m.email||m.id,nome:m.nome||m.email}))];
@@ -981,14 +986,14 @@ function telaProdutividade(){
 }
 function balanco(lista){
   const m=ui.balMes,ant=mesDe(addMeses(m+'-01',-1));
-  const ent=lista.filter(d=>!aberta(d)),doMes=ent.filter(d=>mesDe(diaEntrega(d))===m).sort((a,b)=>diaEntrega(b).localeCompare(diaEntrega(a)));
-  const antes=ent.filter(d=>mesDe(diaEntrega(d))===ant).length;
-  const comPrazo=doMes.filter(d=>d.prazo&&d.entregueEm),noPrazo=comPrazo.filter(d=>d.entregueEm<=d.prazo).length;
+  const ent=lista.filter(pronta),doMes=ent.filter(d=>mesDe(diaPronta(d))===m).sort((a,b)=>diaPronta(b).localeCompare(diaPronta(a)));
+  const antes=ent.filter(d=>mesDe(diaPronta(d))===ant).length;
+  const comPrazo=doMes.filter(d=>d.prazo&&prontaEm(d)),noPrazo=comPrazo.filter(d=>prontaEm(d)<=d.prazo).length;
   const contar=f=>{const n={};for(const d of doMes)for(const k of f(d))n[k]=(n[k]||0)+1;return Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
   const bloco=(t,l)=>l.length?`<div><h2 class="sec">${t}</h2><div class="box bal">${l.map(([k,n])=>`<div><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div></div>`:'';
   const media=(l,f)=>{const v=l.map(f).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
   const dias=n=>n<1?'<1 dia':(Math.round(n*10)/10).toLocaleString('pt-BR')+(n<1.05?' dia':' dias');
-  const ate=doMes.filter(d=>d.criado&&d.entregueEm).map(d=>Math.round((parse(d.entregueEm)-parse(iso(new Date(d.criado))))/864e5)).filter(n=>n>=0);
+  const ate=doMes.filter(d=>d.criado&&prontaEm(d)).map(d=>Math.round((parse(prontaEm(d))-parse(iso(new Date(d.criado))))/864e5)).filter(n=>n>=0);
   const nVoltas=doMes.reduce((t,d)=>t+voltas(d),0);
   // Horas do mês: contam pelo dia em que a pessoa trabalhou, mesmo que a demanda ainda esteja aberta
   const quem=ui.fResp==='eu'?ui.eu?.email:ui.fResp;
@@ -1010,6 +1015,7 @@ function balanco(lista){
   ${htmlHorarios(m)}
   ${blocos?`<div class="bal-cols">${blocos}</div>`:''}
   ${doMes.length?`<div class="bal-cols">${pessoal()?'':bloco('Entregas por pessoa',contar(d=>(d.resp||[]).length?d.resp.map(e=>membro(e)?.nome||e):['Sem responsável']))}${bloco('Entregas por cliente',contar(d=>[nomeCliente(d.cliente)||'Sem cliente']))}${bloco('Entregas por tipo',contar(d=>[d.tipo||'Sem tipo']))}</div>
+  ${doMes.some(aberta)?`<p class="muted" style="font-size:12px;margin:14px 0 0">Conta também ${doMes.filter(aberta).length===1?'1 demanda em revisão':doMes.filter(aberta).length+' demandas em revisão'}: a arte está pronta, só falta o ok do cliente.</p>`:''}
   <h2 class="sec">Entregues no mês <span class="n">${doMes.length}</span></h2><div class="list">${doMes.map(cartaoDemanda).join('')}</div>`:vazio('Nenhuma entrega neste mês.')}`;
 }
 function gradeMes(m){
