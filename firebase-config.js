@@ -15,4 +15,4 @@ window.FIREBASE_CONFIG = {
 window.HOAX_DONO = "victoria.hoax@gmail.com";
 
 // Chave das notificações (Firebase › Configurações do projeto › Cloud Messaging › Certificados push da Web).
-window.FIREBASE_VAPID_KEY = "";
+window.FIREBASE_VAPID_KEY = "BHqSTzPNX6KVyelkqIdJxgffO-LE7wNVmd7uOuX1eYRhJ3WpBm5X05j-QrovP_NAiY8dq0aDnoNZW5g6487rC2k";
