@@ -69,8 +69,8 @@ h2.sec{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.08
 h2.sec .n{color:var(--ink)}
 
 /* Navegação */
-nav.tabs{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px}
-nav.tabs button{min-width:0;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--ink);font-size:11px;font-weight:700;white-space:nowrap}
+nav.tabs{order:3;flex:1 1 100%;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--ink);font-size:clamp(9px,2.75vw,11px);font-weight:700;white-space:nowrap}
 nav.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 nav.tabs button{position:relative}
 nav.tabs .badge{position:absolute;top:4px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font:700 10px/17px var(--mono);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
@@ -78,13 +78,15 @@ nav.tabs button svg{width:19px;height:19px;flex:none}
 nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 @media (min-width:700px){
   nav.tabs{display:flex;justify-content:flex-start}
-  nav.tabs button{flex-direction:row;gap:7px;padding:9px 16px;border-radius:999px;font-size:14px}
+  nav.tabs button{flex:none;flex-direction:row;gap:7px;padding:9px 14px;border-radius:999px;font-size:14px}
 }
 @media (min-width:900px){
   .top{flex-wrap:nowrap;padding-left:24px;padding-right:24px}
   .brand{flex:0 0 auto}
   nav.tabs{order:0;flex:1 1 auto;justify-content:center}
 }
+@media (min-width:900px) and (max-width:1239px){.top{gap:10px 8px}nav.tabs button{padding:9px 9px;gap:5px;font-size:13px}nav.tabs button svg{width:16px;height:16px}}
+@media (min-width:900px) and (max-width:1059px){nav.tabs button svg{display:none}}
 
 /* Cartões e listas */
 .grid{display:grid;gap:10px}
@@ -228,6 +230,23 @@ form:has(select[name=partes] option[value="1"]:checked) .lp2{display:none}
 .full img{width:100%;border-radius:12px;display:block}
 
 /* Financeiro */
+.bal{display:grid;gap:8px;white-space:normal}.bal div{display:flex;justify-content:space-between;gap:12px}.bal span{min-width:0;overflow-wrap:anywhere}
+.cron{position:fixed;z-index:24;left:16px;right:88px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@media (min-width:700px){.cron{right:auto;max-width:460px}}
+.cron .abre{all:unset;cursor:pointer;flex:1;min-width:0}.cron .abre:focus-visible{outline:2px solid var(--accent);border-radius:8px}
+.cron .abre .t,.cron .abre .muted{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cron .abre .t{font-size:13px}.cron .abre .muted{font-size:11px}
+.cron b.rel,.crono b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.crono{display:flex;align-items:center;gap:12px;flex-wrap:wrap;white-space:normal}.crono b{font-size:22px}
+.hor{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:120px;align-items:end;border-bottom:1px solid var(--line)}
+.hor div{height:100%;display:flex;align-items:flex-end;justify-content:center}.hor i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:var(--info)}.hor i.fora{background:#EA5814}
+.hor div:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hor-x{display:grid;grid-template-columns:repeat(4,1fr);font:11px var(--mono);color:var(--muted);margin-top:4px}
+.hor-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:0 0 12px}.hor-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--info)}.hor-leg i.fora{background:#EA5814}
+.hor-dica{min-height:18px;font-size:12px;color:var(--muted);margin-top:8px}
+.dica{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;border-left:4px solid var(--accent)}
+.chip.gira{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);font-variant-numeric:tabular-nums}
+.kc .foot .fim{display:flex;gap:6px;align-items:center}.next.on{border-color:var(--accent);color:var(--accent)}
+.bal-cols{display:grid;gap:0 12px}@media (min-width:700px){.bal-cols{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 .monthnav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .monthnav b{font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:18px;flex:1;max-width:240px;text-align:center}
 .chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
@@ -417,8 +436,8 @@ const E={hoax:{clientes:[],demandas:[],lancamentos:[],anexos:[],comentarios:[],i
 const D={membros:[],listas:{...LISTAS},minhas:{}};
 for(const c of ESPACOS)Object.defineProperty(D,c,{get:()=>E[ui.esp][c],set:v=>{E[ui.esp][c]=v},enumerable:true});
 // D.minhas: quanto EU recebi em cada entrada (id do lançamento → valor). Fica numa área do banco que só a própria conta lê.
-const ui={esp:ls.get('hb-esp','hoax')==='pessoal'?'pessoal':'hoax',tab:'demandas',demView:'quadro',fechados:new Set(ls.get('hb-fechados',['entregues'])),busca:'',fCli:'',fResp:'',verEntregues:false,
-  calMes:mesDe(hoje()),finMes:mesDe(hoje()),finFiltro:'todos',cliBusca:'',sheet:null,eu:null,modo:'local',pronto:false,carregado:{}};
+const ui={esp:ls.get('hb-esp','hoax')==='pessoal'?'pessoal':'hoax',tab:'demandas',demView:'quadro',fechados:new Set(ls.get('hb-fechados',['entregues'])),busca:'',fCli:'',fResp:'',
+  calMes:mesDe(hoje()),balMes:mesDe(hoje()),finMes:mesDe(hoje()),finFiltro:'todos',cliBusca:'',sheet:null,eu:null,modo:'local',pronto:false,carregado:{}};
 const fb={ready:false,subs:[]};
 
 function carregarLocal(){
@@ -486,15 +505,134 @@ const pontoCor=c=>c?`<i class="pt" style="background:${esc(c)}"></i>`:'';
 const demanda=id=>D.demandas.find(d=>d.id===id);
 const membro=e=>D.membros.find(m=>m.id===e||m.email===e);
 const aberta=d=>d.status!=='entregue';
+// Entregues há mais de 7 dias saem do quadro, da lista e do calendário. Nada é apagado do banco:
+// elas continuam contando na aba Produtividade e no Resumo do mês do cliente.
+const DIAS_ENTREGUE=7;
+const diaSalvo=d=>d.atualizado?iso(new Date(d.atualizado)):'';
+const arquivada=d=>{if(aberta(d))return false;const dia=d.entregueEm||diaSalvo(d);return !!dia&&dia<addDias(hoje(),-DIAS_ENTREGUE)};
+const diaEntrega=d=>d.entregueEm||d.prazo||diaSalvo(d);
 const atrasada=d=>aberta(d)&&d.prazo&&d.prazo<hoje();
 const doDia=d=>aberta(d)&&d.prazo===hoje();
 const daSemana=d=>aberta(d)&&d.prazo&&d.prazo>=hoje()&&d.prazo<=addDias(hoje(),7);
 const porPrazo=(a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999')||(a.titulo||'').localeCompare(b.titulo||'');
 const dataLanc=l=>l.status==='pago'?(l.pagoEm||l.vencimento):l.vencimento;
 const lancAtrasado=l=>l.status==='pendente'&&l.vencimento&&l.vencimento<hoje();
-function filtrarDemandas(){
-  const q=ui.busca.trim().toLowerCase();
+/* ----- Cronômetro ----- */
+// Cada demanda guarda as sessões em tempos: {idSessao:{por,ini,fim}}. Sem fim = rodando agora.
+// Grava só o campo da sessão (e não a demanda inteira), para um sócio não apagar o tempo do outro.
+const HORAS_ESQUECIDO=5;
+const sessoes=d=>Object.entries(d.tempos||{}).map(([sid,s])=>({sid,...s})).sort((a,b)=>a.ini-b.ini);
+const durSessao=s=>Math.max(0,(s.fim||Date.now())-s.ini);
+const tempoTotal=d=>sessoes(d).reduce((t,s)=>t+durSessao(s),0);
+const minhaSessao=d=>sessoes(d).find(s=>!s.fim&&s.por===ui.eu?.email);
+function rodando(){const l=[];for(const esp of ['hoax','pessoal'])for(const d of E[esp].demandas)for(const s of sessoes(d))if(!s.fim&&s.por===ui.eu?.email)l.push({esp,d,s});return l.sort((a,b)=>b.s.ini-a.s.ini)}
+const horas=ms=>{const m=Math.round(ms/6e4);return m<1&&ms>0?'<1min':m<60?m+'min':Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')};
+const relogio=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+// Texto que anda sozinho: base = tempo já fechado, inis = início de cada sessão aberta
+function vivo(ss){const ab=ss.filter(s=>!s.fim),base=ss.filter(s=>s.fim).reduce((t,s)=>t+durSessao(s),0);
+  return `<span data-cron="${base}" data-inis="${ab.map(s=>s.ini).join(',')}">${relogio(ss.reduce((t,s)=>t+durSessao(s),0))}</span>`}
+setInterval(()=>{const n=Date.now();document.querySelectorAll('[data-cron]').forEach(e=>{e.textContent=relogio(e.dataset.inis.split(',').reduce((t,i)=>t+Math.max(0,n-i),+e.dataset.cron))})},1000);
+function gravarSessao(esp,id,sid,val){
+  const arr=E[esp].demandas,i=arr.findIndex(d=>d.id===id);if(i<0)return;
+  const t={...(arr[i].tempos||{})};if(val)t[sid]=val;else delete t[sid];arr[i]={...arr[i],tempos:t};
+  if(ui.modo==='nuvem'){
+    const base=esp==='pessoal'?fb.fs.collection('pessoal').doc(ui.eu.email):fb.fs;
+    base.collection('demandas').doc(id).update({['tempos.'+sid]:val||firebase.firestore.FieldValue.delete()}).catch(e=>toast('Não foi possível salvar o tempo ('+(e.code||e.message)+').'));
+  }else salvarLocal();
+  agendar();
+}
+function pararMeus(){const l=rodando();for(const {esp,d,s} of l)gravarSessao(esp,d.id,s.sid,{por:s.por,ini:s.ini,fim:Date.now()});return l}
+// "90", "45min", "1h30", "1:30" ou "1,5h" → milissegundos
+function lerTempo(v){v=String(v||'').toLowerCase().replace(/\s/g,'').replace(',','.');let m;
+  if(m=v.match(/^(\d+)[h:](\d{1,2})(m|min)?$/))return (+m[1]*60+ +m[2])*6e4;
+  if(m=v.match(/^(\d+(?:\.\d+)?)h$/))return Math.round(m[1]*60)*6e4;
+  if(m=v.match(/^(\d+)(m|min)?$/))return m[1]*6e4;return 0}
+function chipTempo(d){const ss=sessoes(d);if(!ss.length)return '';
+  const ab=ss.filter(s=>!s.fim);return ab.length?`<span class="chip gira" title="Trabalhando agora: ${esc(ab.map(s=>primeiroNome(membro(s.por))||s.por).join(', '))}">● ${vivo(ss)}</span>`:`<span class="chip" title="Tempo de trabalho">◷ ${horas(tempoTotal(d))}</span>`}
+function barraCron(){const r=rodando()[0];if(!r)return '';const muito=durSessao(r.s)>HORAS_ESQUECIDO*36e5;
+  return `<div class="cron"><button class="abre" data-a="abrirCron" data-id="${r.d.id}" data-esp="${r.esp}"><span class="t">${esc(r.d.titulo||'Sem título')}</span><span class="muted">${muito?'Ligado há muito tempo. Esqueceu?':'Cronômetro ligado'+(naRotina(new Date().getHours())?'':' · fora do seu horário')}</span></button><b class="rel">${vivo([r.s])}</b><button class="btn sm pri" data-a="pararCron">Parar</button></div>`}
+function htmlTempo(d){
+  const ss=sessoes(d),eu=minhaSessao(d),ab=ss.some(s=>!s.fim);
+  return `<h2 class="sec">Tempo de trabalho</h2>
+  <div class="box crono"><b>${ab?vivo(ss):horas(tempoTotal(d))}</b><span class="sp" style="flex:1"></span>${eu?`<button class="btn pri" data-a="pararCron">Parar</button>`:aberta(d)?`<button class="btn pri" data-a="cron" data-id="${d.id}">▶ Começar</button>`:''}</div>
+  ${ss.length?`<div class="box bal" style="margin-top:8px">${ss.slice().reverse().map(s=>`<div><span>${esc(primeiroNome(membro(s.por))||s.por)} · ${quando(s.ini)}${s.manual?' · à mão':''}</span><span style="flex:none;display:flex;gap:6px;align-items:center"><b>${s.fim?horas(durSessao(s)):'agora'}</b>${s.fim&&s.por===ui.eu?.email?`<button class="btn sm ghost" data-a="ajTempo" data-id="${d.id}" data-sid="${s.sid}">Corrigir</button><button class="del x" style="width:28px;height:28px;font-size:14px" data-a="delTempo" data-id="${d.id}" data-sid="${s.sid}" aria-label="Apagar este tempo">×</button>`:''}</span></div>`).join('')}</div>`:''}
+  <form class="row" style="margin-top:8px" data-form="tempo" data-id="${d.id}"><input class="inp grow" name="t" placeholder="Esqueceu de ligar? Ex.: 45min ou 1h30"><button class="btn sm">Somar</button></form>`;
+}
+/* ----- Horários de trabalho ----- */
+// Rotina: o horário em que cada pessoa QUER trabalhar. Fica na área que só a própria conta lê.
+const rotina=()=>({de:9,ate:19,...(ui.rotina||ls.get('hb-rotina',{}))});
+const naRotina=h=>h>=rotina().de&&h<rotina().ate;
+const ehMadrugada=h=>h<6;
+async function salvarRotina(v){ui.rotina=v;ls.set('hb-rotina',v);
+  if(ui.modo==='nuvem')fb.fs.collection('pessoal').doc(ui.eu.email).collection('ajustes').doc('rotina').set(v).catch(e=>toast('Não foi possível salvar o horário ('+(e.code||e.message)+').'))}
+// Sessões cronometradas de uma pessoa. As somadas à mão ficam de fora: não se sabe a que horas foram.
+// As próprias incluem o espaço Pessoal; as de outra pessoa, só a Hoax.
+const sessoesDe=email=>[...E.hoax.demandas,...(email===ui.eu?.email?E.pessoal.demandas:[])].flatMap(sessoes).filter(s=>s.por===email&&!s.manual);
+// Divide cada sessão nas horas do relógio em que ela aconteceu: [{dia,h,ms}]
+function fatias(ss){const out=[];for(const s of ss){let t=s.ini;const fim=s.fim||Date.now();
+  while(t<fim){const d=new Date(t),prox=new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()+1).getTime(),ate=Math.min(fim,prox);out.push({dia:iso(d),h:d.getHours(),ms:ate-t});t=ate}}return out}
+const somaMs=(l,f=()=>true)=>l.reduce((t,x)=>t+(f(x)?x.ms:0),0);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function htmlHorarios(m){
+  const email=ui.fResp&&ui.fResp!=='eu'&&!pessoal()?ui.fResp:ui.eu?.email,eu=email===ui.eu?.email;
+  const todas=fatias(sessoesDe(email)),l=todas.filter(x=>mesDe(x.dia)===m),ant=todas.filter(x=>mesDe(x.dia)===mesDe(addMeses(m+'-01',-1)));
+  const tit=`<h2 class="sec">${eu?'Meus horários':'Horários de '+esc(primeiroNome(membro(email)))}</h2>`;
+  const R=rotina(),tot=somaMs(l);
+  const botao=`<div class="acts" style="margin-top:10px"><button class="btn sm" data-a="editRotina">Meu horário ideal: ${R.de}h às ${R.ate}h</button></div>`;
+  if(!tot)return tit+vazio('Ligue o cronômetro nas demandas para ver aqui em que horários o trabalho acontece.')+(eu?botao:'');
+  const madr=somaMs(l,x=>ehMadrugada(x.h)),fora=somaMs(l,x=>!naRotina(x.h)),noites=new Set(l.filter(x=>ehMadrugada(x.h)).map(x=>x.dia)).size;
+  const pAnt=somaMs(ant)?pct(somaMs(ant,x=>ehMadrugada(x.h)),somaMs(ant)):null;
+  const hs=Array.from({length:24},(_,h)=>somaMs(l,x=>x.h===h)),max=Math.max(...hs);
+  const per=[['Madrugada (0h às 6h)',0,6],['Manhã (6h às 12h)',6,12],['Tarde (12h às 18h)',12,18],['Noite (18h às 24h)',18,24]].map(([n,a,b])=>[n,somaMs(l,x=>x.h>=a&&x.h<b)]);
+  return `${tit}<div class="grid stats">
+    <div class="stat"><div class="v">${pct(madr,tot)}%</div><div class="l">De madrugada</div></div>
+    <div class="stat"><div class="v">${pAnt==null?'–':pAnt+'%'}</div><div class="l">De madrugada no mês anterior</div></div>
+    <div class="stat"><div class="v">${noites}</div><div class="l">${noites===1?'Madrugada':'Madrugadas'} com trabalho</div></div>
+    ${eu?`<div class="stat"><div class="v">${pct(fora,tot)}%</div><div class="l">Fora do meu horário</div></div>`:`<div class="stat"><div class="v">${horas(tot)}</div><div class="l">Tempo cronometrado</div></div>`}
+  </div>
+  <div class="box" style="white-space:normal;margin-top:10px">${eu?`<div class="hor-leg"><span><i></i>Dentro do meu horário</span><span><i class="fora"></i>Fora do meu horário</span></div>`:''}
+    <div class="hor" role="img" aria-label="Horas trabalhadas em cada hora do dia">${hs.map((v,h)=>`<div data-hora="${h}h às ${h+1}h: ${v?horas(v):'nada'}" title="${h}h às ${h+1}h: ${v?horas(v):'nada'}"><i class="${eu&&!naRotina(h)?'fora':''}" style="height:${v?Math.max(3,v/max*100):0}%"></i></div>`).join('')}</div>
+    <div class="hor-x"><span>0h</span><span>6h</span><span>12h</span><span>18h</span></div><div class="hor-dica" aria-live="polite">Toque em uma hora para ver o tempo.</div>
+    <div class="bal" style="margin-top:10px">${per.map(([n,v])=>`<div><span>${n}</span><b>${v?horas(v)+' · '+pct(v,tot)+'%':'–'}</b></div>`).join('')}</div>
+  </div>
+  <p class="muted" style="font-size:12px;margin:8px 0 0">Conta só o tempo do cronômetro, sem o que foi somado à mão.${eu?' Inclui a Hoax e o seu Pessoal.':''}</p>${eu?botao:''}`;
+}
+function formRotina(){const R=rotina(),hs=(a,b)=>Array.from({length:b-a+1},(_,i)=>({id:String(a+i),nome:(a+i)+'h'}));
+  return `${cab('Meu horário ideal')}<form data-form="rotina"><p class="muted" style="font-size:14px;margin:0 0 12px">Em que horário você quer trabalhar? A aba Produtividade mostra quanto ficou fora dele. Só você vê esta escolha.</p>
+  <div class="two">${fld('Das',`<select name="de">${opts(hs(0,23),String(R.de))}</select>`)}${fld('Até',`<select name="ate">${opts(hs(1,24),String(R.ate))}</select>`)}</div>
+  <div class="acts"><button class="btn pri">Salvar</button><button type="button" class="btn ghost" data-a="fechar">Cancelar</button></div></form>`}
+/* ----- Dicas ----- */
+const DICAS=['Comece o dia pela demanda mais difícil. O resto fica leve.','Escolha as 3 demandas mais importantes do dia antes de abrir o WhatsApp.','Junte tarefas parecidas: todas as legendas de uma vez, depois todas as artes.','Se leva menos de cinco minutos, faça agora e tire da cabeça.','Quebre a demanda grande em itens no checklist. Riscar um por um ajuda a não travar.','Trabalhe 50 minutos e pare 10. Levante, beba água, olhe pra longe.','Combine com o cliente um dia certo para o retorno. Revisão sem data vira espera.','Antes de fechar o computador, deixe anotada a primeira tarefa de amanhã.','Peça todos os ajustes de uma vez só, em uma lista. Isso evita várias rodadas.','Marque uma hora para encerrar o dia, como se fosse uma reunião.','Releia o briefing antes de começar. Dois minutos agora poupam uma refação.'];
+// Primeiro o que os dados da própria pessoa mostram; depois, as dicas gerais, uma por dia
+function dicas(){
+  const h=hoje(),l=[],ab=D.demandas.filter(d=>aberta(d)&&(pessoal()||(d.resp||[]).includes(ui.eu?.email)));
+  const f=fatias(sessoesDe(ui.eu?.email)),sem=f.filter(x=>x.dia>addDias(h,-7)),dias=new Set(sem.map(x=>x.dia)).size,madr=new Set(sem.filter(x=>ehMadrugada(x.h)).map(x=>x.dia)).size;
+  if(ehMadrugada(new Date().getHours()))l.push('Já passou da meia-noite. Anote onde parou e continue amanhã com a cabeça fresca.');
+  const mAnt=somaMs(f,x=>ehMadrugada(x.h)&&x.dia>addDias(h,-14)&&x.dia<=addDias(h,-7)),mAgora=somaMs(sem,x=>ehMadrugada(x.h));
+  if(dias&&mAnt&&mAgora<mAnt)l.push('Você trabalhou menos de madrugada do que na semana passada. Continue assim!');
+  else if(madr)l.push(`Você trabalhou em ${madr} ${madr===1?'madrugada':'madrugadas'} nos últimos 7 dias. Que tal encerrar meia hora mais cedo hoje?`);
+  else if(dias>=3)l.push(`${dias} dias de trabalho nesta semana e nenhuma madrugada. Continue assim!`);
+  const and=ab.filter(d=>d.status==='andamento').length;if(and>=4)l.push(`Você está com ${and} demandas em andamento. Termine uma antes de abrir outra.`);
+  const atr=ab.filter(atrasada).sort(porPrazo);if(atr.length)l.push(`Comece por "${atr[0].titulo}", que é a mais atrasada. Resolver essa já alivia o resto.`);
+  const par=ab.filter(d=>d.status==='revisao').map(d=>({d,n:Math.floor((Date.now()-((d.etapas||[]).at(-1)?.em||Date.now()))/864e5)})).filter(x=>x.n>=3).sort((a,b)=>b.n-a.n)[0];
+  if(par)l.push(`"${par.d.titulo}" está em revisão há ${par.n} dias. Vale mandar um lembrete para o cliente.`);
+  const ent=D.demandas.filter(d=>!aberta(d)&&d.entregueEm>addDias(h,-7)&&(pessoal()||(d.resp||[]).includes(ui.eu?.email))).length;
+  if(ent>=3)l.push(`Você entregou ${ent} demandas nos últimos 7 dias. Bom ritmo!`);
+  const k=Math.floor(parse(h)/864e5)%DICAS.length;return [...l,...DICAS.slice(k),...DICAS.slice(0,k)];
+}
+function cartaoDica(){const l=dicas(),t=l[(ui.dica||0)%l.length];
+  return `<div class="card dica"><div class="grow" style="flex:1;min-width:180px"><div class="sub" style="margin:0 0 3px">Dica</div><div class="t">${esc(t)}</div></div><button class="btn sm ghost" data-a="outraDica">Outra dica</button></div>`}
+/* ----- Histórico de etapas ----- */
+// etapas: [{s,em,por}] a cada mudança de status; prazos: [{de,para,em,por}] a cada troca de prazo
+const ordemSt=s=>STATUS.findIndex(x=>x.id===s);
+const voltas=d=>(d.etapas||[]).filter((e,i,a)=>i&&a[i-1].s==='revisao'&&ordemSt(e.s)<ordemSt('revisao')).length;
+function htmlEtapas(d){const e=d.etapas||[],p=d.prazos||[];if(!e.length&&!p.length)return '';
+  const l=[...e.map(x=>({em:x.em,t:nomeDe(STATUS,x.s),por:x.por})),...p.map(x=>({em:x.em,t:`Prazo: ${x.de?dataCurta(x.de):'sem prazo'} → ${x.para?dataCurta(x.para):'sem prazo'}`,por:x.por}))].sort((a,b)=>b.em-a.em);
+  return `<h2 class="sec">Histórico</h2><div class="box bal">${l.map(x=>`<div><span>${esc(x.t)}</span><span class="muted" style="flex:none">${esc([primeiroNome(membro(x.por)),quando(x.em)].filter(Boolean).join(' · '))}</span></div>`).join('')}</div>`}
+function filtrarDemandas(comArquivadas){
+  const q=comArquivadas?'':ui.busca.trim().toLowerCase();
   return D.demandas.filter(d=>{
+    if(!comArquivadas&&arquivada(d))return false;
     if(ui.fCli&&d.cliente!==ui.fCli)return false;
     if(ui.fResp==='eu'&&!(d.resp||[]).includes(ui.eu?.email))return false;
     if(ui.fResp&&ui.fResp!=='eu'&&!(d.resp||[]).includes(ui.fResp))return false;
@@ -599,6 +737,7 @@ const I={
   demandas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>',
   clientes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>',
   financeiro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3"/></svg>',
+  produtividade:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg>',
   mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   ant:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
   prox:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>'
@@ -619,7 +758,8 @@ function avatar(email,cls=''){
   return `<span class="av ${cls}" title="${esc(nome)}">${m?.foto?`<img src="${esc(m.foto)}" alt="" referrerpolicy="no-referrer">`:esc(iniciais(nome))}</span>`;
 }
 const avatares=list=>(list||[]).length?`<span class="avs">${list.map(e=>avatar(e,'sm')).join('')}</span>`:'';
-function extrasDem(d){const n=D.comentarios.filter(c=>c.demanda===d.id).length;
+function extrasDem(d){return chipTempo(d)+extrasBase(d)}
+function extrasBase(d){const n=D.comentarios.filter(c=>c.demanda===d.id).length;
   return (d.repete?`<span class="chip" title="${esc(nomeDe(REPETE,d.repete))}">↻</span>`:'')+(n?`<span class="chip" title="Comentários"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg> ${n}</span>`:'')}
 function cartaoDemanda(d){
   const cli=nomeCliente(d.cliente),cor=corCliente(d.cliente);
@@ -672,11 +812,10 @@ function telaDemandas(){
   </div>${corpo}`;
 }
 function quadro(lista){
-  const limite=addDias(hoje(),-30);
   return `<div class="board">${STATUS.map(s=>{
     let itens=lista.filter(d=>d.status===s.id);
     let nota='';
-    if(s.id==='entregue'&&!ui.verEntregues){const tot=itens.length;itens=itens.filter(d=>(d.entregueEm||d.prazo||'')>=limite);if(tot>itens.length)nota=`<button class="next" data-a="verEntregues">Ver todas as ${tot} entregues</button>`}
+    if(s.id==='entregue')nota='<button class="next" data-a="tab" data-t="produtividade">Ver entregas anteriores</button>';
     itens.sort(porPrazo);
     return `<section class="col" data-drop="${s.id}"><h3><span class="c-${s.id}">${s.nome}</span><span class="muted">${itens.length}</span></h3>
       ${itens.map(d=>{const i=STATUS.findIndex(x=>x.id===d.status);const prox=STATUS[i+1];const cli=nomeCliente(d.cliente);
@@ -684,7 +823,7 @@ function quadro(lista){
       return `<div class="kc ${cor?'cor':''}" ${cor?`style="--c:${esc(cor)}"`:''} draggable="true" data-drag="${d.id}" data-a="verDemanda" data-id="${d.id}" role="button" tabindex="0">
         <div class="t">${esc(d.titulo||'Sem título')}</div>
         <div class="sub">${chipCliente(d.cliente)}${chipPrazo(d)}${chipPrio(d.prioridade)}${extrasDem(d)}</div>
-        <div class="foot">${avatares(d.resp)||'<span></span>'}${prox?`<button class="next" data-a="avancar" data-id="${d.id}">${esc(prox.nome)} →</button>`:''}</div></div>`}).join('')}
+        <div class="foot">${avatares(d.resp)||'<span></span>'}${prox?`<span class="fim">${minhaSessao(d)?`<button class="next on" data-a="pararCron" aria-label="Parar cronômetro" title="Parar cronômetro">■</button>`:`<button class="next" data-a="cron" data-id="${d.id}" aria-label="Começar a contar o tempo" title="Começar a contar o tempo">▶</button>`}<button class="next" data-a="avancar" data-id="${d.id}">${esc(prox.nome)} →</button></span>`:''}</div></div>`}).join('')}
       ${nota}</section>`}).join('')}</div>`;
 }
 function listaDemandas(lista){
@@ -696,6 +835,48 @@ function listaDemandas(lista){
     return `<button class="sec tog ${fechado?'fechado':''}" data-a="togGrupo" data-g="${k}" aria-expanded="${!fechado}"><svg class="seta" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>${n} <span class="n">${it.length}</span></button>${fechado?'':`<div class="list">${it.map(cartaoDemanda).join('')}</div>`}`}).join('');
   if(!ab.length)html=vazio('Nenhuma demanda aberta com esses filtros.')+html;
   return html;
+}
+// Balanço de produtividade: tudo o que foi entregue no mês, inclusive o que já saiu do quadro
+function telaProdutividade(){
+  const cl=[...D.clientes].sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>({id:c.id,nome:c.nome}));
+  const rs=[{id:'eu',nome:'Só eu'},...D.membros.map(m=>({id:m.email||m.id,nome:m.nome||m.email}))];
+  return `<h1 class="page disp" style="font-size:clamp(22px,8vw,56px)">Produtividade</h1>${cartaoDica()}
+  <div class="bar"><select class="sel" data-ch="fCli" aria-label="Cliente">${opts(cl,ui.fCli,'Todos os clientes')}</select>${pessoal()?'':`<select class="sel" data-ch="fResp" aria-label="Pessoa">${opts(rs,ui.fResp,'Toda a equipe')}</select>`}</div>
+  ${balanco(filtrarDemandas(true))}`;
+}
+function balanco(lista){
+  const m=ui.balMes,ant=mesDe(addMeses(m+'-01',-1));
+  const ent=lista.filter(d=>!aberta(d)),doMes=ent.filter(d=>mesDe(diaEntrega(d))===m).sort((a,b)=>diaEntrega(b).localeCompare(diaEntrega(a)));
+  const antes=ent.filter(d=>mesDe(diaEntrega(d))===ant).length;
+  const comPrazo=doMes.filter(d=>d.prazo&&d.entregueEm),noPrazo=comPrazo.filter(d=>d.entregueEm<=d.prazo).length;
+  const contar=f=>{const n={};for(const d of doMes)for(const k of f(d))n[k]=(n[k]||0)+1;return Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+  const bloco=(t,l)=>l.length?`<div><h2 class="sec">${t}</h2><div class="box bal">${l.map(([k,n])=>`<div><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div></div>`:'';
+  const media=(l,f)=>{const v=l.map(f).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+  const dias=n=>n<1?'<1 dia':(Math.round(n*10)/10).toLocaleString('pt-BR')+(n<1.05?' dia':' dias');
+  const ate=doMes.filter(d=>d.criado&&d.entregueEm).map(d=>Math.round((parse(d.entregueEm)-parse(iso(new Date(d.criado))))/864e5)).filter(n=>n>=0);
+  const nVoltas=doMes.reduce((t,d)=>t+voltas(d),0);
+  // Horas do mês: contam pelo dia em que a pessoa trabalhou, mesmo que a demanda ainda esteja aberta
+  const quem=ui.fResp==='eu'?ui.eu?.email:ui.fResp;
+  const ss=lista.flatMap(d=>sessoes(d).map(s=>({...s,d}))).filter(s=>mesDe(iso(new Date(s.ini)))===m&&(!quem||s.por===quem));
+  const somar=f=>{const n={};for(const s of ss){const k=f(s);n[k]=(n[k]||0)+durSessao(s)}return Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,horas(v)])};
+  const porTipo=[...new Set(doMes.map(d=>d.tipo||'Sem tipo'))].map(t=>[t,media(doMes.filter(d=>(d.tipo||'Sem tipo')===t),tempoTotal)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,horas(v)]);
+  const porEtapa=STATUS.slice(0,3).map(s=>[s.nome,media(doMes,d=>(d.etapas||[]).reduce((t,e,i,a)=>t+(e.s===s.id&&a[i+1]?a[i+1].em-e.em:0),0))]).filter(x=>x[1]).map(([k,v])=>[k,v<864e5?horas(v):dias(v/864e5)]);
+  const blocos=[pessoal()?'':bloco('Horas por pessoa',somar(s=>membro(s.por)?.nome||s.por)),bloco('Horas por cliente',somar(s=>nomeCliente(s.d.cliente)||'Sem cliente')),bloco('Média de horas por tipo',porTipo),bloco('Média em cada etapa',porEtapa)].join('');
+  return `<div class="monthnav"><button class="icon-btn" data-a="balMes" data-n="-1" aria-label="Mês anterior">${I.ant}</button><b>${nomeMes(m)}</b><button class="icon-btn" data-a="balMes" data-n="1" aria-label="Próximo mês">${I.prox}</button></div>
+  <div class="grid stats">
+    <div class="stat hot"><div class="v">${doMes.length}</div><div class="l">${doMes.length===1?'Entrega':'Entregas'} no mês</div></div>
+    <div class="stat"><div class="v">${antes}</div><div class="l">No mês anterior</div></div>
+    <div class="stat"><div class="v">${comPrazo.length?Math.round(noPrazo/comPrazo.length*100)+'%':'–'}</div><div class="l">No prazo</div></div>
+    <div class="stat ${comPrazo.length-noPrazo?'bad':''}"><div class="v">${comPrazo.length-noPrazo}</div><div class="l">Com atraso</div></div>
+    <div class="stat hot"><div class="v">${ss.length?horas(ss.reduce((t,s)=>t+durSessao(s),0)):'–'}</div><div class="l">Horas trabalhadas</div></div>
+    <div class="stat"><div class="v">${media(doMes,tempoTotal)?horas(media(doMes,tempoTotal)):'–'}</div><div class="l">Média de horas por entrega</div></div>
+    <div class="stat"><div class="v">${ate.length?dias(ate.reduce((a,b)=>a+b,0)/ate.length):'–'}</div><div class="l">Da criação à entrega</div></div>
+    <div class="stat"><div class="v">${doMes.some(d=>d.etapas)?nVoltas:'–'}</div><div class="l">${nVoltas===1?'Volta':'Voltas'} para ajuste</div></div>
+  </div>
+  ${htmlHorarios(m)}
+  ${blocos?`<div class="bal-cols">${blocos}</div>`:''}
+  ${doMes.length?`<div class="bal-cols">${pessoal()?'':bloco('Entregas por pessoa',contar(d=>(d.resp||[]).length?d.resp.map(e=>membro(e)?.nome||e):['Sem responsável']))}${bloco('Entregas por cliente',contar(d=>[nomeCliente(d.cliente)||'Sem cliente']))}${bloco('Entregas por tipo',contar(d=>[d.tipo||'Sem tipo']))}</div>
+  <h2 class="sec">Entregues no mês <span class="n">${doMes.length}</span></h2><div class="list">${doMes.map(cartaoDemanda).join('')}</div>`:vazio('Nenhuma entrega neste mês.')}`;
 }
 function gradeMes(m){
   const[y,mm]=m.split('-').map(Number);const ini=new Date(y,mm-1,1);const dow=(ini.getDay()+6)%7;
@@ -803,7 +984,7 @@ function telaMais(){
 }
 
 /* ================= Render ================= */
-const TABS=[['inicio','Início'],['demandas','Demandas'],['clientes','Clientes'],['financeiro','Financeiro'],['mais','Mais']];
+const TABS=[['inicio','Início'],['demandas','Demandas'],['clientes','Clientes'],['financeiro','Financeiro'],['produtividade','Produtividade'],['mais','Mais']];
 let agendado=false;
 function agendar(){if(agendado)return;agendado=true;requestAnimationFrame(()=>{agendado=false;render();atualizarFolha();verFixos()})}
 function render(){
@@ -812,7 +993,7 @@ function render(){
   if(!ui.pronto||ui.precisaLogin||ui.semAcesso){app.innerHTML='';return}
   const tabs=TABS.filter(([k])=>k!=='financeiro'||isAdmin()||pessoal());
   if(!tabs.find(t=>t[0]===ui.tab))ui.tab='inicio';
-  const tela={inicio:telaInicio,demandas:telaDemandas,clientes:telaClientes,financeiro:telaFinanceiro,mais:telaMais}[ui.tab]();
+  const tela={inicio:telaInicio,demandas:telaDemandas,clientes:telaClientes,financeiro:telaFinanceiro,produtividade:telaProdutividade,mais:telaMais}[ui.tab]();
   document.documentElement.dataset.esp=ui.esp;
   const foco=document.activeElement,fid=foco&&foco.id,pos=fid&&foco.selectionStart;
   const scroll=[...document.querySelectorAll('.board')].map(b=>b.scrollLeft);const navX=document.querySelector('nav.tabs')?.scrollLeft||0;
@@ -823,7 +1004,7 @@ function render(){
   ${pessoal()?`<div class="banner pes">Espaço pessoal: seus freelas. Só você vê o que está aqui.</div>`:''}
   ${ui.modo==='local'?`<div class="banner">Modo teste: os dados ficam só neste aparelho até o Firebase ser configurado.</div>`:''}
   <main>${tela}</main>
-  ${['inicio','demandas','clientes','financeiro'].includes(ui.tab)?`<button class="fab" data-a="fab" aria-label="Adicionar" title="Adicionar (atalho: N)">+</button>`:''}`;
+  ${['inicio','demandas','clientes','financeiro'].includes(ui.tab)?`<button class="fab" data-a="fab" aria-label="Adicionar" title="Adicionar (atalho: N)">+</button>`:''}${barraCron()}`;
   document.querySelectorAll('.board').forEach((b,i)=>b.scrollLeft=scroll[i]||0);const nv=document.querySelector('nav.tabs');if(nv){nv.scrollLeft=navX;const on=nv.querySelector('.on');if(on&&(on.offsetLeft<nv.scrollLeft||on.offsetLeft+on.offsetWidth>nv.scrollLeft+nv.clientWidth))on.scrollIntoView({inline:'center',block:'nearest'})}
   if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
 }
@@ -882,6 +1063,7 @@ function htmlDemanda(d){
     ${d.entregueEm?`<dt>Entregue</dt><dd>${dataLonga(d.entregueEm)}</dd>`:''}
     ${d.repete?`<dt>Repete</dt><dd>${esc(nomeDe(REPETE,d.repete))}</dd>`:''}
   </dl>
+  ${htmlTempo(d)}
   ${d.briefing?`<h2 class="sec">Briefing</h2><div class="box">${esc(d.briefing)}</div>`:''}
   <h2 class="sec">Checklist ${chk.length?`<span class="n">${feitos}/${chk.length}</span>`:''}</h2>
   <div>${chk.map((c,i)=>`<div class="check ${c.ok?'ok':''}"><input type="checkbox" ${c.ok?'checked':''} data-ch="chk" data-id="${d.id}" data-i="${i}"><span>${esc(c.t)}</span><button class="del" data-a="delChk" data-id="${d.id}" data-i="${i}" aria-label="Remover">×</button></div>`).join('')}</div>
@@ -895,6 +1077,7 @@ function htmlDemanda(d){
   <div class="acts"><button class="btn sm" data-a="addLink" data-id="${d.id}">+ Link</button><label class="btn sm">+ Imagem<input type="file" accept="image/*" multiple hidden data-file="img" data-id="${d.id}"></label>${driveOk()?`<label class="btn sm">+ Arquivo<input type="file" multiple hidden data-file="arq" data-id="${d.id}"></label>`:`<button class="btn sm" data-a="conectarDrive" data-id="${d.id}">+ Arquivo</button>`}</div>
   <p class="muted" style="font-size:12px;margin:2px 0 0">Arquivos (PSD, AI, PDF, vídeo) vão para o Google Drive de quem envia${pessoal()?'':' e ficam compartilhados com o outro sócio'}.</p>
   ${htmlComentarios(d)}
+  ${htmlEtapas(d)}
   <div class="acts"><button class="btn pri" data-a="editDemanda" data-id="${d.id}">Editar</button><button class="btn" data-a="duplicar" data-id="${d.id}">Duplicar</button><span class="sp"></span><button class="btn danger ghost" data-a="delDemanda" data-id="${d.id}">Excluir</button></div>`;
 }
 const quando=t=>{if(!t)return '';const d=new Date(t),h=new Date();const dia=iso(d)===iso(h)?'hoje':iso(d)===addDias(iso(h),-1)?'ontem':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');return `${dia}, ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`};
@@ -937,7 +1120,12 @@ async function enviarDemanda(f,id){
   if(ideia){await salvar('ideias',{...ideia,usada:true,demanda:s.id});if(ideia.link)await salvar('anexos',{demanda:s.id,tipo:'link',url:ideia.link,nome:'Referência da ideia'})}
   abrirFolha(htmlDemanda(demanda(s.id)||s),{tipo:'demanda',id:s.id});
 }
-function marcarEntrega(d,antigo){if(d.status==='entregue'&&(!antigo||antigo.status!=='entregue'))d.entregueEm=hoje();if(d.status!=='entregue')delete d.entregueEm}
+function marcarEntrega(d,antigo){
+  if(!antigo||antigo.status!==d.status)d.etapas=[...(antigo&&d.etapas||[]),{s:d.status,em:Date.now(),por:ui.eu?.email||''}];
+  if(antigo&&(antigo.prazo||'')!==(d.prazo||''))d.prazos=[...(d.prazos||[]),{de:antigo.prazo||'',para:d.prazo||'',em:Date.now(),por:ui.eu?.email||''}];
+  // Entregou: para o cronômetro de todo mundo nesta demanda
+  if(d.status==='entregue'&&d.tempos)d.tempos=Object.fromEntries(Object.entries(d.tempos).map(([k,s])=>[k,s.fim?s:{...s,fim:Date.now()}]));
+  if(d.status==='entregue'&&(!antigo||antigo.status!=='entregue'))d.entregueEm=hoje();if(d.status!=='entregue')delete d.entregueEm}
 async function mudarStatus(id,st){const d=demanda(id);if(!d||d.status===st)return;const n={...d,status:st};marcarEntrega(n,d);const s=await salvar('demandas',n);toast(`${d.titulo}: ${nomeDe(STATUS,st)}`);await criarProxima(s)}
 // Demanda que se repete: ao ser entregue, cria a próxima (uma vez só) com o prazo seguinte e o checklist zerado
 async function criarProxima(d){
@@ -945,7 +1133,8 @@ async function criarProxima(d){
   const base=d.prazo||hoje();
   const prazo=d.repete==='semana'?addDias(base,7):d.repete==='2semanas'?addDias(base,14):addMeses(base,1);
   const nova={...d,id:'',criado:0,status:'afazer',prazo,checklist:(d.checklist||[]).map(i=>({t:i.t,ok:false})),feedback:'',proxCriada:false};
-  delete nova.entregueEm;
+  for(const k of ['entregueEm','tempos','prazos'])delete nova[k];
+  nova.etapas=[{s:'afazer',em:Date.now(),por:ui.eu?.email||''}];
   await salvar('demandas',nova);
   await salvar('demandas',{...demanda(d.id),proxCriada:true});
   toast(`Próxima "${d.titulo}" criada para ${dataCurta(prazo)}.`);
@@ -953,7 +1142,7 @@ async function criarProxima(d){
 
 // ----- Cliente -----
 function htmlCliente(c){
-  const dem=D.demandas.filter(d=>d.cliente===c.id);const ab=dem.filter(aberta).sort(porPrazo),ent=dem.filter(d=>!aberta(d)).sort((a,b)=>(b.entregueEm||'').localeCompare(a.entregueEm||''));
+  const dem=D.demandas.filter(d=>d.cliente===c.id);const ab=dem.filter(aberta).sort(porPrazo),ent=dem.filter(d=>!aberta(d)&&!arquivada(d)).sort((a,b)=>(b.entregueEm||'').localeCompare(a.entregueEm||''));
   let fin='';
   if(isAdmin()||pessoal()){const t=totaisCliente(c.id);const ls_=D.lancamentos.filter(l=>l.cliente===c.id).sort((a,b)=>(dataLanc(b)||'').localeCompare(dataLanc(a)||''));
     fin=`<h2 class="sec">Financeiro</h2><div class="grid stats" style="grid-template-columns:1fr 1fr"><div class="stat"><div class="v money pos">${brl(t.recebido)}</div><div class="l">Já recebido</div></div><div class="stat"><div class="v money">${brl(t.receber)}</div><div class="l">A receber</div></div></div>
@@ -1105,7 +1294,7 @@ function textoResumo(c){
 // ----- Notificações -----
 // O app guarda em membros/{email}.push os endereços deste aparelho, o fuso e as preferências.
 // Quem envia é a tarefa do GitHub (pasta notificacoes/), a cada 30 minutos.
-const PUSH_PREFS=[['prazos','Resumo da manhã: demandas que vencem hoje, amanhã ou estão atrasadas'],['financeiro','Dia de receber de cada cliente, contas que vencem hoje e o que está vencido'],['equipe','Comentários e demandas novas que o outro sócio colocou para você']];
+const PUSH_PREFS=[['paradas','Demanda parada: em andamento ou em revisão há 3 dias ou mais sem mexer'],['frase','Uma frase de motivação por dia, de manhã'],['prazos','Resumo da manhã: demandas que vencem hoje, amanhã ou estão atrasadas'],['financeiro','Dia de receber de cada cliente, pagamento atrasado e contas que vencem hoje'],['equipe','Comentários e demandas novas que o outro sócio colocou para você']];
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function pushEstado(){
@@ -1139,7 +1328,7 @@ async function desativarPush(){
 }
 function htmlNotif(){
   const st=pushEstado();if(st==='off'||st==='sem')return '';
-  const prefs={prazos:true,financeiro:true,equipe:true,...((membro(ui.eu.email)||{}).push?.prefs||{})};
+  const prefs={prazos:true,financeiro:true,equipe:true,paradas:true,frase:true,...((membro(ui.eu.email)||{}).push?.prefs||{})};
   const corpo=st==='tela'?`<p class="muted" style="font-size:13px;margin:0">No iPhone, as notificações só funcionam com o app aberto pelo ícone da Tela de Início (no Safari: Compartilhar › Adicionar à Tela de Início).</p>`
     :st==='bloqueado'?`<p class="muted" style="font-size:13px;margin:0">As notificações estão bloqueadas neste aparelho. Libere em Ajustes › Notificações › HOAX BOARD e volte aqui.</p>`
     :st==='pedir'?`<button class="btn pri" data-a="pushOn">Ativar notificações neste aparelho</button>`
@@ -1328,8 +1517,8 @@ const A={
     if(x.f==='revisao'){ui.demView='quadro';render()}},
   demView:x=>{ui.demView=x.v;ls.set('hb-dem',x.v);render()},
   togGrupo:x=>{ui.fechados.has(x.g)?ui.fechados.delete(x.g):ui.fechados.add(x.g);ls.set('hb-fechados',[...ui.fechados]);render()},
-  verEntregues:()=>{ui.verEntregues=!ui.verEntregues;render()},
   calMes:x=>{ui.calMes=mesDe(addMeses(ui.calMes+'-01',+x.n));render()},
+  balMes:x=>{ui.balMes=mesDe(addMeses(ui.balMes+'-01',+x.n));render()},
   calHoje:()=>{ui.calMes=mesDe(hoje());render()},
   verDia:x=>{const ev=filtrarDemandas().filter(d=>d.prazo===x.d).sort(porPrazo);
     abrirFolha(`${cab(dataLonga(x.d))}<div class="list">${ev.length?ev.map(cartaoDemanda).join(''):vazio('Nenhuma demanda neste dia.')}</div><div class="acts"><button class="btn pri" data-a="novaDemanda" data-prazo="${x.d}">+ Demanda neste dia</button></div>`)},
@@ -1340,12 +1529,23 @@ const A={
   novaDemanda:x=>abrirFolha(formDemanda(null,{cliente:x.cli||'',prazo:x.prazo||'',resp:ui.eu&&D.membros.length>1?[]:[ui.eu?.email].filter(Boolean)})),
   verDemanda:x=>{const d=demanda(x.id);if(d)abrirFolha(htmlDemanda(d),{tipo:'demanda',id:d.id})},
   editDemanda:x=>abrirFolha(formDemanda(demanda(x.id))),
-  duplicar:async x=>{const d=demanda(x.id);const c={...d,id:'',criado:0,proxCriada:false,titulo:d.titulo+' (cópia)',status:'afazer',checklist:(d.checklist||[]).map(i=>({t:i.t,ok:false}))};delete c.entregueEm;const s=await salvar('demandas',c);abrirFolha(htmlDemanda(s),{tipo:'demanda',id:s.id})},
+  duplicar:async x=>{const d=demanda(x.id);const c={...d,id:'',criado:0,proxCriada:false,titulo:d.titulo+' (cópia)',status:'afazer',checklist:(d.checklist||[]).map(i=>({t:i.t,ok:false}))};for(const k of ['entregueEm','tempos','prazos'])delete c[k];c.etapas=[{s:'afazer',em:Date.now(),por:ui.eu?.email||''}];const s=await salvar('demandas',c);abrirFolha(htmlDemanda(s),{tipo:'demanda',id:s.id})},
   delDemanda:async x=>{const d=demanda(x.id);if(!confirm(`Excluir a demanda "${d.titulo}"? Os anexos dela também serão apagados.`))return;
     for(const a of D.anexos.filter(a=>a.demanda===x.id)){if(a.tipo==='imagem')apagarArquivo(a.id);await apagar('anexos',a.id)}
     for(const c of D.comentarios.filter(c=>c.demanda===x.id))await apagar('comentarios',c.id);
     await apagar('demandas',x.id);fecharFolha();toast('Demanda excluída.')},
   avancar:async x=>{const d=demanda(x.id);const i=STATUS.findIndex(s=>s.id===d.status);if(STATUS[i+1])await mudarStatus(d.id,STATUS[i+1].id)},
+  // Um cronômetro por pessoa: começar em uma demanda para o que estiver ligado em outra
+  cron:async x=>{const d=demanda(x.id);if(!d||!aberta(d)||minhaSessao(d))return;const antes=pararMeus();
+    gravarSessao(ui.esp,d.id,novoId(),{por:ui.eu.email,ini:Date.now()});
+    if(d.status==='afazer')await mudarStatus(d.id,'andamento');else toast(antes.length?`Parei "${antes[0].d.titulo}" e comecei "${d.titulo}".`:'Cronômetro ligado.')},
+  editRotina:()=>abrirFolha(formRotina()),
+  outraDica:()=>{ui.dica=(ui.dica||0)+1;render()},
+  pararCron:()=>{const l=pararMeus();if(l.length)toast(horas(durSessao(l[0].s))+' em "'+l[0].d.titulo+'".')},
+  abrirCron:x=>{if(ui.esp!==x.esp)A.esp({v:x.esp});A.verDemanda({id:x.id})},
+  ajTempo:x=>{const s=demanda(x.id)?.tempos?.[x.sid];if(!s)return;const v=prompt('Qual foi o tempo certo? Ex.: 45min ou 1h30',horas(durSessao(s)));if(v==null)return;
+    const ms=lerTempo(v);if(!ms||ms>864e5)return toast('Escreva o tempo assim: 45min ou 1h30.');gravarSessao(ui.esp,x.id,x.sid,{...s,fim:s.ini+ms})},
+  delTempo:x=>{if(confirm('Apagar este tempo?'))gravarSessao(ui.esp,x.id,x.sid,null)},
   delComent:async x=>{if(!confirm('Apagar este comentário?'))return;await apagar('comentarios',x.id)},
   delChk:async x=>{const d=demanda(x.id);const c=[...(d.checklist||[])];c.splice(+x.i,1);await salvar('demandas',{...d,checklist:c})},
   addLink:async x=>{const url=prompt('Cole o link (Drive, Figma, WeTransfer, referência...)');if(!url)return;
@@ -1411,15 +1611,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(ui.intro&&e.key==='Enter'&&ui.ctaEstado==='entrar'){e.preventDefault();sairIntro();return}
   if(e.key==='Escape'&&ui.sheet)fecharFolha();
-  // Atalhos no computador: N cria, / busca, 1 a 5 trocam de aba
+  // Atalhos no computador: N cria, / busca, 1 a 6 trocam de aba
   const digitando=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable;
   if(!digitando&&!ui.sheet&&!ui.intro&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&ui.eu){
     if(e.key==='n'||e.key==='N'){e.preventDefault();A.fab()}
     else if(e.key==='/'){const b=$('#busca')||$('#cliBusca');if(b){e.preventDefault();b.focus()}}
-    else if(/^[1-5]$/.test(e.key)){const t=[...document.querySelectorAll('nav.tabs button')][+e.key-1];if(t){e.preventDefault();t.click()}}
+    else if(/^[1-6]$/.test(e.key)){const t=[...document.querySelectorAll('nav.tabs button')][+e.key-1];if(t){e.preventDefault();t.click()}}
   }
   if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('kc')){e.preventDefault();A.verDemanda(e.target.dataset)}
 });
+for(const ev of ['click','mouseover'])document.addEventListener(ev,e=>{const h=e.target.closest?.('[data-hora]');if(h)h.closest('.box').querySelector('.hor-dica').textContent=h.dataset.hora});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){ui[k]=e.target.value;render()}});
 document.addEventListener('change',async e=>{
   const t=e.target;
@@ -1449,6 +1650,9 @@ document.addEventListener('submit',async e=>{
       await salvar('ideias',{...(antiga||{cliente:f.dataset.cli,usada:false}),texto,formato:fd.get('formato')||'',link});
       ui.editIdeia='';atualizarFolha();toast(antiga?'Ideia atualizada.':'Ideia guardada.')}}
     else if(k==='coment'){const t=String(new FormData(f).get('t')).trim();if(t){await salvar('comentarios',{demanda:f.dataset.id,texto:t});const ta=$('#sheet textarea[name=t]');if(ta)ta.value=''}}
+    else if(k==='rotina'){const fd=new FormData(f),v={de:+fd.get('de'),ate:+fd.get('ate')};if(v.de>=v.ate)toast('O fim precisa ser depois do começo.');else{await salvarRotina(v);fecharFolha();render();toast('Horário salvo.')}}
+    else if(k==='tempo'){const ms=lerTempo(new FormData(f).get('t'));if(!ms||ms>864e5)toast('Escreva o tempo assim: 45min ou 1h30.');
+      else{const n=Date.now();f.reset();gravarSessao(ui.esp,f.dataset.id,novoId(),{por:ui.eu.email,ini:n,fim:n+ms,manual:true});toast(horas(ms)+' somados.')}}
     else if(k==='addChk'){const t=new FormData(f).get('t').trim();if(t){const d=demanda(f.dataset.id);await salvar('demandas',{...d,checklist:[...(d.checklist||[]),{t,ok:false}]})}}
     else if(k==='membro'){const fd=new FormData(f);const email=String(fd.get('email')).trim().toLowerCase();const antigo=membro(email);
       await salvar('membros',{...(antigo||{}),id:email,email,nome:fd.get('nome').trim()||email.split('@')[0],papel:fd.get('papel')});fecharFolha();toast('Pronto. '+email+' já pode entrar.')}
@@ -1528,6 +1732,7 @@ function ouvir(){
   const meu=fb.fs.collection('pessoal').doc(ui.eu.email);
   for(const c of ESPACOS)fb.subs.push(meu.collection(c).onSnapshot(s=>{ui.carregado['pessoal/'+c]=true;E.pessoal[c]=s.docs.map(d=>({...d.data(),id:d.id}));agendar()},e=>console.warn('pessoal/'+c,e.code)));
   fb.subs.push(fb.fs.collection('pessoal').doc(ui.eu.email).collection('partes').onSnapshot(s=>{D.minhas={};s.docs.forEach(d=>D.minhas[d.id]=d.data().valor);agendar()},e=>console.warn('pessoal',e.code)));
+  fb.subs.push(meu.collection('ajustes').doc('rotina').onSnapshot(s=>{if(s.exists){ui.rotina=s.data();ls.set('hb-rotina',ui.rotina)}agendar()},()=>{}));
   fb.subs.push(fb.fs.collection('config').doc('listas').onSnapshot(s=>{if(s.exists)D.listas={...LISTAS,...s.data()};agendar()},()=>{}));
 }
 function pararDeOuvir(){fb.subs.forEach(f=>f());fb.subs=[]}
